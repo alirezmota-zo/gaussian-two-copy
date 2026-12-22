@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Recovering Gaussian entanglement from two-copy fluctuations},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian entanglement, quantum marginal problem, two-copy measurements, inverse matrices}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Pois}{Poisson}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\Id}{\mathrm I}
+\title{Recovering Gaussian entanglement\\from two-copy fluctuations}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mix two identical copies of an oscillator array at each site and record the difference of the two output occupation numbers. When do the covariances of these integers determine the entanglement spectrum of \emph{every} subsystem?
+
+For pure real Gaussian wavefunctions with nonpositive off-diagonal precision entries, we prove an exact inverse theorem. Twice the measured covariance is a graph Laplacian. Every nonnegative weighted graph occurs, and each determines a unique wavefunction up to local dilations. The same graph can be obtained from second and third moments of reductions on at most two sites. An exact sum-of-squares identity bounds the global loss of fidelity by the squared distance between square roots of edge weights.
+
+With mixed signs, identical covariances can realize opposite sharp extremes of the R\'enyi-2 entropy at fixed variance. Given all subsystem spectra up to size $k$, the least $k$ sufficient to recover every cut spectrum rises from two to $d/2$ when the sign restriction is removed ($d=8,12,16,\ldots$). One sign on a ring can change a half-system entropy by an arbitrarily large amount while preserving every smaller spectrum. The full counting law retains all cut spectra. In the sign-restricted family it is the law of a Poisson sum of marked walks. We verify the main matrix results in Lean.
+\end{abstract}
+
+\noindent\textbf{Keywords} \quad Gaussian entanglement, two-copy measurement, graph Laplacian, full counting statistics, Gaussian marginal problem, combined matrix.\\
+\textbf{MSC 2020} \quad 81P45, 81P15, 15B48, 05C50, 60G55.
+
+\section{One graph for all bipartitions}\label{sec:main}
+Can one local readout per site replace the full collection of quadrature correlations? Prepare two independent copies of the state and measure the commuting observables
+\begin{equation}\label{eq:charge}
+ L_i=x_i^{(1)}p_i^{(2)}-p_i^{(1)}x_i^{(2)},\qquad
+ C_{ij}=\Cov(L_i,L_j).
+\end{equation}
+Here $i$ runs over $d$ labelled sites with one oscillator per site and $[x_i,p_j]=\mathrm i\delta_{ij}$. Each $L_i$ generates rotations between copies. Its readout is an integer. One optical setting gives all $d$ integers per trial. We first use the population law.
+
+Let $K$ be a real symmetric positive definite matrix. Consider the centered pure state
+\begin{equation}\label{eq:psi}
+ \psi_K(x)=\left(\frac{\det K}{\pi^d}\right)^{1/4}
+           \exp(-x^\top Kx/2),\qquad G=K^{-1}.
+\end{equation}
+We call $K$ \emph{canonical} when $K_{ii}=1$ and $K_{ij}\le0$ for $i\ne j$. Positive diagonal congruence $K\mapsto DKD$ is implemented by local coordinate dilations. Taking $D_{ii}=K_{ii}^{-1/2}$ imposes the diagonal convention without changing the sign pattern or any entanglement spectrum.
+
+A graph has weights $W=W^\top$, $W_{ii}=0$, $W_{ij}\ge0$ and Laplacian $\Lap(W)=\diag(W\ind)-W$. We include isolated vertices.
+
+\begin{theorem}[Reconstruction and realization]\label{thm:main}
+For canonical $K$ the map $K\mapsto W$ given by
+\begin{equation}\label{eq:graph}
+ \boxed{\quad 2 C=\Lap(W),\qquad W_{ij}=-K_{ij}G_{ij}=-2 C_{ij}\quad(i\ne j) \quad}
+\end{equation}
+is a bijection onto all nonnegative weighted graphs on the labelled sites. An off-diagonal weight is zero exactly when the corresponding entry of $K$ vanishes. Thus $C$ determines the state in canonical coordinates and the reduced spectrum on every subsystem.
+\end{theorem}
+
+There are no compatibility conditions among the $\binom d2$ weights beyond nonnegativity. In particular, matching all the off-diagonal entries of $C$ suffices. The measurement also has a useful invariance. Applying the same one-site symplectic transformation to both copies preserves the determinant of their two quadrature columns, which is $L_i$. The graph therefore labels the local Gaussian unitary orbits that contain a canonical representative, with displacements removed. The theorem assumes membership in this family. The observed signs of $C$ alone cannot certify membership.
+
+\begin{theorem}[Stability]\label{thm:bound}
+Let $K,H$ be canonical with respective graphs $W,U$. For the squared overlap $F=|\langle\psi_K,\psi_H\rangle|^2$,
+\begin{equation}\label{eq:F}
+ \boxed{\qquad -\log F\ \le\ \frac14\sum_{i<j}
+          \big(\sqrt{W_{ij}}-\sqrt{U_{ij}}\big)^2 .\qquad}
+\end{equation}
+The constant is optimal already on two sites.
+\end{theorem}
+
+This compares the normalized representatives. Arbitrary extra local squeezing can change their overlap without changing a single edge. The right side has no condition number or dimension factor, although it sums over all edges.
+
+\paragraph{Why the assumption matters.}
+At any $w>0$ take a complete bipartite graph on two sites per side, with all four weights $w$. Section~\ref{sec:gap} gives two states with identical $C$ for which the squared modes on the left side are respectively
+\[
+                  (1,1+4w)\qquad\text{and}\qquad(1+2w,1+2w).
+\]
+One concentrates all the excess in a single mode. The other divides it equally. The first state is canonical and the second has one reversed coupling sign, with its scale adjusted to keep $C$ fixed. Their entropy gap diverges as $w\to\infty$.
+
+\paragraph{Relation to earlier work.}
+Hertz, Oreshkov and Cerf \cite{HOC} studied the single-site rotation observable, its symplectic invariance and its optical implementation. Fiur\'a\v{s}ek and Cerf \cite{FC} designed direct measurements of two-mode invariants. Capizzi, Murciano and Calabrese \cite[Sec.~3]{CMC} relate charge statistics to the spectral determinant for a complex boson. The Gaussian marginal problem of Eisert, Tyc, Rudolph and Sanders \cite{ETRS} asks about compatibility of single-mode spectra with a joint spectrum. Here we use the cross-covariances of the rotation generators to recover a representative of the entire state.
+
+In matrix terminology, $K\circ K^{-1}=I+\Lap(W)$ is the \emph{combined matrix} or relative gain array of symmetric $K$, with $\circ$ the entrywise product. Fiedler \cite{Fiedler} treats diagonal data for $M$-matrices and their inverses. In our normalization this specifies weighted degrees. Johnson and Shapiro \cite{JS} study the relative gain array map, and Fiedler and Markham \cite{FM} study combined matrices in special classes. Our inverse problem prescribes the entire array on the symmetric positive definite $M$-matrix class. We give a variational construction and a quantitative inverse estimate. Section~\ref{sec:loop} connects the result to the hypergraph representation in \cite{Cuts}. Here the graph cut gives a sum of squared modes. Inverting the graph recovers the individual modes.
+
+\section{What the two copies measure}\label{sec:measurement}
+
+Writing $a=(x+\mathrm ip)/\sqrt2$, put $b_\pm=(a^{(1)}\mp\mathrm i a^{(2)})/\sqrt2$ at each site. Direct multiplication gives $L=b_+^\dagger b_+-b_-^\dagger b_-$. A relative phase shift and a balanced beam splitter implement this change of basis \cite{HOC}. Our normalization is twice the usual Schwinger angular momentum component.
+
+For \eqref{eq:psi} the one-copy expectations are
+\[
+ \langle x_i x_j\rangle=G_{ij}/2,\quad
+ \langle p_i p_j\rangle=K_{ij}/2,\quad
+ \langle x_i p_j\rangle=-\langle p_i x_j\rangle=\mathrm i\delta_{ij}/2 .
+\]
+Since each $L_i$ has mean zero, independence of copies gives
+\begin{equation}\label{eq:contraction}
+ C_{ij}=2\langle x_i x_j\rangle\langle p_i p_j\rangle-
+          2\langle x_i p_j\rangle\langle p_i x_j\rangle
+        =\tfrac12(K_{ij}G_{ij}-\delta_{ij}).
+\end{equation}
+Each row sums to zero by $KG=I$. The total rotation leaves the two-copy wavefunction invariant, so $\sum_i L_i=0$ almost surely. Equation~\eqref{eq:graph} follows, with signed weights permitted so far.
+
+For a subsystem $A$ let $K_A,G_A$ denote principal blocks, and let $y_j$ be the eigenvalues of $G_A K_A$, with multiplicity. In vacuum units the restricted covariance is $G_A\oplus K_A$, so the symplectic eigenvalues are $\sqrt{y_j}$. The Schur complement gives $G_A^{-1}\le K_A$, hence $y_j\ge1$. By the Gaussian normal-mode theorem \cite{PE,Weed}, the eigenvalues of $\rho_A$ are the products of geometric probabilities $(1-r_j)r_j^k$ for $k\ge0$, where
+\[
+                   r_j=\frac{\sqrt{y_j}-1}{\sqrt{y_j}+1}.
+\]
+Throughout we use natural logarithms. In particular $S_2(A)=-\log\tr\rho_A^2=\tfrac12\sum_j\log y_j$.
+
+\begin{proposition}[A graph cut from the spectrum]\label{prop:cut}
+For every real $K>0$, even without a sign condition,
+\begin{equation}\label{eq:excess}
+ D(A):=\sum_j(y_j-1)
+ =2\Var\!\left(\sum_{i\in A}L_i\right)
+ =\sum_{i\in A,\,j\notin A}W_{ij}.
+\end{equation}
+Moreover, if $m_n(A)=\tr\rho_A^n$, then for $i\ne j$
+\begin{align}
+ D(i)&=m_2(i)^{-2}-1,\nonumber\\
+ D(ij)&=\frac{16/m_3(ij)-1-9/m_2(ij)^2}{3}-2,\label{eq:pair}\\
+ W_{ij}&=\tfrac12\big(D(i)+D(j)-D(ij)\big).\nonumber
+\end{align}
+\end{proposition}
+\begin{proof}
+Summing \eqref{eq:contraction} over $i,j\in A$ gives $\tr(G_AK_A)-|A|$ after doubling. The zero row sums give the crossing sum. A mode contributes $1/\sqrt y$ to the purity and $4/(1+3y)$ to the third moment. For two modes,
+$16/m_3=(1+3y_1)(1+3y_2)$ and $m_2^{-2}=y_1y_2$. The last identity follows by counting a single edge in the three cuts.
+\end{proof}
+
+Thus the spectra of reductions on at most two sites suffice for Theorem~\ref{thm:main}. The observable \eqref{eq:charge} accesses the same weights directly, without a third copy. Link approximations to the entropy were studied in \cite{Links}. Here \eqref{eq:excess} is exact for a particular function of the modes. The distribution of that sum among modes will be decisive in Section~\ref{sec:gap}.
+
+\paragraph{What an edge means.}
+A positive weight can join a separable pair. Take a path with $K_{ii}=1$ and negative off-diagonal entries of magnitudes $1/\sqrt2,1/8,1/\sqrt2$ on successive edges. Eliminating the outer sites gives a central Schur complement with diagonal $1/2$ and off-diagonal $-1/8$, so $K>0$. On the middle pair the smallest eigenvalues of the position and momentum blocks in vacuum units are $8/5$ and $7/8$. Their covariance dominates the product covariance $(4/3)I_2\oplus(3/4)I_2$. Adding classical Gaussian displacements to this product state realizes the reduction, proving separability. The middle weight is nevertheless $1/15$. It describes a contribution to a fluctuation across cuts.
+
+\section{Inverting the graph}\label{sec:inverse}
+\subsection{Every graph occurs}
+First, $G$ is entrywise nonnegative for canonical $K$. Write $P=I-K$. This matrix is symmetric and entrywise nonnegative, and its largest eigenvalue is below one. Perron--Frobenius gives spectral radius below one. Thus $G=\sum_{k\ge0}P^k$ and $G_{ij}\ge P_{ij}$ for $i\ne j$. This proves the sign and support claims.
+
+Now prescribe any nonnegative weights $W$. On the compact set of positive semidefinite matrices $X$ with unit diagonal, nonpositive off-diagonal entries and $X_{ij}=0$ off the prescribed edge set for $i\ne j$, maximize
+\begin{equation}\label{eq:objective}
+             \det X\prod_{i<j:\,W_{ij}>0}(-X_{ij})^{2W_{ij}} .
+\end{equation}
+Compactness follows from the two-site minors, which bound every entry by one in absolute value. The choice $I-\varepsilon W$ has positive objective for sufficiently small $\varepsilon>0$. At a maximizer $K$, the determinant is positive and every prescribed edge has $K_{ij}<0$. Differentiating the logarithm in the symmetric direction $E_{ij}+E_{ji}$ now gives
+\[
+                 0=2(K^{-1})_{ij}+2W_{ij}/K_{ij}.
+\]
+This realizes every prescribed edge. On absent edges both sides of $-K_{ij}G_{ij}=W_{ij}$ vanish. The logarithm of \eqref{eq:objective} is strictly concave on its positive domain, since $\log\det$ is strictly concave and each additional term is concave. The next argument gives uniqueness directly and measures how well the inversion behaves.
+
+\subsection{An exact sum of squares}
+For two canonical matrices $K,H$ write $G=K^{-1}$, $J=H^{-1}$ and put
+\[
+             B=\tr((K-H)(J-G)).
+\]
+Since $J-G=J(K-H)G$, this is $\|J^{1/2}(K-H)G^{1/2}\|_F^2$. For distinct sites put $a_{ij}=-K_{ij}$ and $b_{ij}=-H_{ij}$.
+
+\begin{lemma}\label{lem:square}
+With $W,U$ as in Theorem~\ref{thm:bound},
+\begin{equation}\label{eq:square}
+ \boxed{\displaystyle
+ \sum_{i<j}(\sqrt{W_{ij}}-\sqrt{U_{ij}})^2
+ =\frac B2+\sum_{i<j}
+   \left(\sqrt{a_{ij}J_{ij}}-\sqrt{b_{ij}G_{ij}}\right)^2 .}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For nonnegative $a,b,g,j$, the two squares
+$(\sqrt{ag}-\sqrt{bj})^2$ and $(\sqrt{aj}-\sqrt{bg})^2$ have the same mixed term. Their difference is $(b-a)(j-g)$. Sum over unordered pairs. The diagonal of $K-H$ vanishes and symmetry accounts for the factor $1/2$.
+\end{proof}
+If $W=U$, then $B=0$ and $K=H$. This finishes the proof of Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Gaussian integration gives $F=\sqrt{\det K\det H}/\det M$, where $M=(K+H)/2$. Set $N=(G+J)/2=GMJ$. Then $\det(MN)=F^{-2}$ and $\tr(MN)-d=B/4$. The eigenvalues of $MN$ are positive because $MN$ is similar to $M^{1/2}NM^{1/2}$. Summing $\log z\le z-1$ on these eigenvalues gives
+\[
+                -2\log F\le B/4 .
+\]
+Apply \eqref{eq:square}. To see sharpness take $H=I_2$ and $K$ with unit diagonal and off-diagonal $-s$. The only nonzero weight is $w=s^2/(1-s^2)$ and $F=\sqrt{1-s^2}/(1-s^2/4)$. Thus $(-\log F)/w\to1/4$ as $s\downarrow0$.
+\end{proof}
+
+\paragraph{A finite-data consequence.}
+If simultaneous estimates satisfy $|\widehat C_{ij}-C_{ij}|\le\epsilon_{ij}$, set $\widehat W_{ij}=\max(0,-2\widehat C_{ij})$ on unordered pairs. Theorem~\ref{thm:main} always gives a canonical reconstruction. Since $(\sqrt a-\sqrt b)^2\le|a-b|$ for nonnegative $a,b$, its fidelity is at least $\exp(-\tfrac12\sum_{i<j}\epsilon_{ij})$. This is a deterministic guarantee conditional on the stated errors. It does not bound unbounded-energy entropies by fidelity alone.
+
+\section{What the rest of the distribution knows}\label{sec:loop}
+
+\subsection{Every spectrum from one measurement setting}
+Let $\theta=(\theta_1,\ldots,\theta_d)$ be real angles and define
+\[
+ \Phi_K(\theta)=\E\exp\left(\mathrm i\sum_i\theta_i L_i\right),
+ \qquad (K_\theta)_{ij}=K_{ij}\cos\frac{\theta_i-\theta_j}{2}.
+\]
+A sample of the vector $L$ can be reused at every choice of $\theta$. The angles in $\Phi_K$ are variables in a classical Fourier transform.
+
+\begin{theorem}[Joint law and spectral recovery]\label{thm:signal}
+For every positive definite real $K$,
+\begin{equation}\label{eq:phi}
+ \Phi_K(\theta)=\frac{\det K}{\det K_\theta},\qquad
+ \Phi_K(t\ind_A)^{-1}=\prod_{j=1}^{|A|}\big(1+(y_j-1)\sin^2(t/2)\big).
+\end{equation}
+Consequently $|A|+1$ explicit Fourier values determine the entire reduced spectrum on $A$, with no sign restriction.
+\end{theorem}
+\begin{proof}
+Let $B=K\oplus K$ and let $R_\theta$ rotate the two coordinates at each site by $\theta_i$. The characteristic function is the overlap of the doubled wavefunction with its rotated copy. Gaussian integration yields
+\[
+ \Phi_K(\theta)=
+ \sqrt{\frac{\det B}{\det[(B+R_\theta^\top B R_\theta)/2]}} .
+\]
+Order the two coordinates of each site together. The $ij$ block in the denominator matrix is $K_{ij}(I_2+R_{\theta_j-\theta_i})/2$. The half-angle identity $(I_2+R_u)/2=\cos(u/2)R_{u/2}$ gives the matrix identity
+\begin{equation}\label{eq:rotation}
+ \frac{B+R_\theta^\top B R_\theta}{2}
+    = R_{\theta/2}^\top (K_\theta\oplus K_\theta) R_{\theta/2},
+\end{equation}
+with the same ordering understood on both sides. The left side is positive definite, so $K_\theta>0$. Taking determinants proves the first equality.
+
+When $\theta=t\ind_A$, only the off-diagonal blocks across the cut are multiplied by $c=\cos(t/2)$. The original Schur complement $G_A^{-1}$ becomes $c^2G_A^{-1}+(1-c^2)K_A$. Hence
+\[
+ \frac{\det K_\theta}{\det K}=\det(c^2 I+(1-c^2)G_AK_A),
+\]
+which proves the product. In particular, if $a=|A|$, $p_A(x)=\det(xI-G_A K_A)$ and
+$t_k=2\arccos\sqrt{k/(1+k)}$, then
+\begin{equation}\label{eq:interp}
+                p_A(-k)=\frac{(-1)^a(1+k)^a}{\Phi_K(t_k\ind_A)}
+                  \qquad (k=0,\ldots,a).
+\end{equation}
+These values determine the polynomial. All roots, including those equal to one, are counted with multiplicity.
+\end{proof}
+
+For example, $\Phi_K(\pi\ind_A)=m_2(A)^2$ and $\Phi_K((2\pi/3)\ind_A)=m_3(A)$. The second equality reads a third moment from two copies under the Gaussian hypothesis. For a mixed centered Gaussian state the one-cut product in \eqref{eq:phi} also follows directly by applying the same Williamson transformation to both copies of the reduction. It commutes with the common rotation of the copies. In each thermal mode the two circular occupations are independent geometrics of parameter $r_j$, and their difference contributes
+$(1-r_j)^2/|1-r_j e^{\mathrm it}|^2$. This gives the same factor. The inversion of $C$ in Theorem~\ref{thm:main} uses purity and the canonical form.
+
+\subsection{From marked walks to a quantum count}
+For canonical $K$ the entire joint law in \eqref{eq:phi} has a classical construction. Write $P=I-K$. For each ordered rooted walk $\gamma=(i_1,\ldots,i_k)$ with $i_{k+1}=i_1$ define
+\begin{equation}\label{eq:mark}
+ \lambda_\gamma=\frac1k\prod_{a=1}^k P_{i_ai_{a+1}},\qquad
+ q(\gamma)=\sum_{a=1}^k b_a(e_{i_a}-e_{i_{a+1}}),
+\end{equation}
+where the $b_a$ are independent fair bits and $e_i$ are coordinate vectors.
+
+\begin{theorem}[A joint classical realization]\label{thm:walk}
+Take independent Poisson numbers of occurrences of each $\gamma$ with means $\lambda_\gamma$ and mark each occurrence afresh. With $\mathcal P$ the resulting multiset,
+\begin{equation}\label{eq:poisson}
+                  (L_i)_{i=1}^d\ \stackrel{\rm law}{=}\
+                      \sum_{\gamma\in\mathcal P}q(\gamma).
+\end{equation}
+In particular the measured integer vector is infinitely divisible.
+\end{theorem}
+\begin{proof}
+The total intensity is $\sum_{k\ge1}\tr(P^k)/k=-\log\det K<\infty$. For any $\theta$ the matrix $P_\theta$ with the cosine factors of \eqref{eq:phi} satisfies $|P_\theta|\le P$ entrywise. Both trace series converge absolutely. The fair marks give
+\[
+ \E_b e^{\mathrm i\theta\cdot q(\gamma)}
+ =\prod_{a=1}^k\frac{1+e^{\mathrm i(\theta_{i_a}-\theta_{i_{a+1}})}}2
+ =\prod_{a=1}^k\cos\frac{\theta_{i_a}-\theta_{i_{a+1}}}{2},
+\]
+as the phase factors telescope. Expanding the two log determinants in \eqref{eq:phi} therefore yields
+\begin{equation}\label{eq:levy}
+ \log\Phi_K(\theta)=\sum_{\gamma}\lambda_\gamma
+           \left(\E_b e^{\mathrm i\theta\cdot q(\gamma)}-1\right).
+\end{equation}
+This is the characteristic exponent of the asserted sum. Dividing the intensities by any positive integer gives the corresponding convolution root.
+\end{proof}
+
+The weighted traversal determinant has a classical antecedent in Le Jan \cite{LJ}. In \cite{Cuts} the loop intensity was $\lambda_\gamma/2$, and the absolute value of each loop's charge was taken before summation to couple thermal occupation totals. Here two independent copies of that ensemble are superposed and the charges are added with their signs. The resulting \emph{joint} distribution is measured by \eqref{eq:charge}. The experiment does not resolve individual loops or their absolute charges.
+
+The same graph can now be read in three ways. Its weights come from two-copy covariances, from low moments in \eqref{eq:pair}, and from expected traversal counts. Indeed applying $P_{ij}\partial_{P_{ij}}$ to $-\log\det(I-P)$ with $P_{ij}$ and $P_{ji}$ temporarily independent gives $P_{ij}G_{ji}=W_{ij}$, the expected number of directed steps $i\to j$. The expansion is analytic locally since $\rho(P)<1$. In this family those first moments of traversals fix the whole marked ensemble through Theorem~\ref{thm:main}.
+
+\section{Identical fluctuations, different entanglement}\label{sec:gap}
+
+\subsection{The two extremes at fixed variance}
+Equation~\eqref{eq:excess} fixes the sum of the excess squared modes for any real $K>0$. With $T=D(A)$ and $a=|A|>0$ one has
+\begin{equation}\label{eq:extreme}
+       \frac12\log(1+T)\ \le\ S_2(A)\
+                 \le\ \frac a2\log(1+T/a).
+\end{equation}
+Indeed $\prod_j(1+(y_j-1))\ge1+T$ by nonnegativity, and the arithmetic--geometric mean inequality gives the upper bound. The lower bound is attained when at most one mode exceeds one, the upper when all modes coincide. Vacuum modes can be omitted from the upper bound if the number of active modes is known and positive.
+
+\begin{theorem}[Same covariance at both extremes]\label{thm:gap}
+On four sites the same full matrix $C$ can realize equality on opposite sides of \eqref{eq:extreme} for a fixed two-site cut. The resulting entropy difference is unbounded as $C$ varies.
+\end{theorem}
+\begin{proof}
+Let $w>0$ and take the first two sites as $A$. Define
+\[
+ J=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
+ H=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ K_M=\begin{pmatrix}I&-s_M M\\-s_M M&I\end{pmatrix},
+ \quad s_M=\sqrt{\frac{w}{1+c_M w}},
+\]
+where $c_J=4$, $c_H=2$. In both cases $M^3=c_M M$ and $\|s_M M\|<1$, so $K_M>0$. The diagonal blocks of $K_M^{-1}$ are $I+wM^2$, and its off-diagonal blocks are $s_M(1+c_M w)M$. Each cross weight is $s_M^2(1+c_M w)=w$, and the other weights vanish. Equation~\eqref{eq:contraction} gives identical covariances. Yet
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+ &\text{squared modes on } A & m_2(A) & S_2(A)\\
+\midrule
+ K_J &(1,1+4w)&(1+4w)^{-1/2}&\tfrac12\log(1+4w)\\
+ K_H &(1+2w,1+2w)&(1+2w)^{-1}&\log(1+2w)\\
+\bottomrule
+\end{array}
+\]
+The two rows attain the extremes for $T=4w$. The difference is
+\begin{equation}\label{eq:gap}
+                \frac12\log\frac{(1+2w)^2}{1+4w}.
+\end{equation}
+For any target $b$ take $w=e^{2b}$. The ratio inside the logarithm exceeds $w$, so the difference exceeds $b$.
+\end{proof}
+
+The two states can already be distinguished by the fourth cumulant of the count on $A$. Expanding $\log\Phi_K(t\ind_A)$ at zero gives
+\[
+ \kappa_4\!\left(\sum_{i\in A}L_i\right)=
+             \frac{T}{2}+\frac34\sum_j(y_j-1)^2 .
+\]
+It is larger by $6w^2$ for $K_J$. Thus even when the counts have identical second moments, the same measurement setting can tell how the fluctuations are shared among modes.
+
+\subsection{Even all small spectra can agree}
+A stronger obstruction is possible. In the following example every reduction on at most three sites has the same spectrum in two systems. Take
+\[
+ H_0=\begin{pmatrix}
+ 1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1
+ \end{pmatrix},\qquad
+ P_b=\begin{pmatrix}0&H_b\\H_b^\top&0\end{pmatrix},\qquad
+ K_b=I-P_b/4 ,
+\]
+where $H_1$ exchanges the two middle columns of $H_0$. Sites have fixed labels. Since $P_b^2=4I$, the matrices $K_b$ are positive definite and $K_b^{-1}=\tfrac43(I+P_b/4)$. For any $A$ the squared-mode matrix is
+$\tfrac43(I-(P_b)_A^2/16)$. A set of at most three vertices induces a star or an edgeless graph. Diagonal sign changes identify the two restricted adjacency matrices and hence their spectra. On the first two sites of each side, the two cross blocks are a $2\times2$ Hadamard matrix and the all-ones matrix. The corresponding purities are exactly
+\begin{equation}\label{eq:8}
+                     m_{2,0}(A)=\frac{36}{49},\qquad
+                     m_{2,1}(A)=\frac34.
+\end{equation}
+
+\begin{proposition}[A hidden sign on a ring]\label{prop:ring}
+For every even $m\ge4$ and $0<r<1$, there are two pure real Gaussian states on $m$ pairs of sites $(a_j,b_j)$ with identical reduced spectra and identical joint count laws on every subsystem of fewer than $m$ sites. On \emph{every} subset $A$ the entropy difference is
+\begin{equation}\label{eq:ring}
+ \boxed{\displaystyle
+ S_{2,-}(A)-S_{2,+}(A)=
+  2\log\frac{1+r^m}{1-r^m}\,
+     \prod_{j=1}^{m}(\ind_{a_j\in A}-\ind_{b_j\in A}).}
+\end{equation}
+\end{proposition}
+\begin{proof}
+In each pair use the orthonormal vectors $u=(1,1)^\top/\sqrt2$, $v=(1,-1)^\top/\sqrt2$. Choose edge signs $\sigma_j=\pm1$, with subscripts taken modulo $m$. Form a symmetric matrix $P$ with blocks
+\[
+ P_{j,j+1}=\sigma_j vu^\top,\qquad
+ P_{j+1,j}=P_{j,j+1}^\top
+\]
+and all other blocks zero. It swaps $v$ in pair $j$ with $u$ in pair $j+1$ up to sign, so $P^2=I$. Set $t=2r/(1+r^2)$, $K=I-tP$ and $G=(I+tP)/(1-t^2)$. Compare $\prod_j\sigma_j=+1$ with $\prod_j\sigma_j=-1$.
+
+Any $A$ missing a pair lies on a broken ring. Match the two sets of signs recursively along the path by multiplying both coordinates of each pair by a common sign. This conjugates $K_A,G_A$ simultaneously. The reductions are related by local parities, which also preserve all $L_i$ when applied to both copies. If $A$ contains a whole pair, its complement misses one, so purity gives equal entropies again.
+
+It remains to select exactly one site from every pair. Write $\eta=\prod_j(\ind_{a_j\in A}-\ind_{b_j\in A})$. The matrix $P_A=(S+S^\top)/2$ is half the adjacency matrix of a signed cycle. The signed shift $S$ has sign product $\tau=\eta\prod_j\sigma_j$, since choosing $b_j$ reverses the outgoing edge. Moving all signs to the wraparound edge gives characteristic polynomial $x^m-\tau$. Consequently
+\[
+ I-tP_A=\frac{(I-rS)(I-rS^\top)}{1+r^2},\qquad
+ \det(I-tP_A)=\frac{(1-\tau r^m)^2}{(1+r^2)^m}.
+\]
+Replacing $r$ by $-r$ leaves this determinant unchanged since $m$ is even. Now $G_AK_A=(I-t^2P_A^2)/(1-t^2)$. Taking half the log determinant and subtracting yields \eqref{eq:ring}.
+\end{proof}
+
+Exactly $2^m$ of the $2^{2m}$ subsets detect the sign. On those cuts the magnitude of the gap can exceed any prescribed value as $r\uparrow1$. Exchanging the chosen site in a single pair reverses the gap. This limit uses increasing squeezing.
+
+\begin{corollary}[How large must the measured subsystems be?]\label{cor:threshold}
+Suppose one is given all reduced spectra on at most $k$ sites and wants all nonzero Schmidt probabilities for every cut. For canonical states on $d\ge4$ sites the least sufficient $k$ is two. For unrestricted pure real Gaussian states on $d=4\ell$ sites, $\ell\ge2$, it is $d/2$.
+\end{corollary}
+\begin{proof}
+For canonical states, \eqref{eq:pair} and Theorem~\ref{thm:main} give sufficiency. Two distinct perfect matchings of unit weight on four sites, with other vertices isolated, have the same weighted degrees and hence the same singleton spectra by \eqref{eq:excess}. A pair matched in only one graph has different $D$ in the two graphs. In the unrestricted case, purity makes $d/2$ sufficient by complementarity of the nonzero spectra. Proposition~\ref{prop:ring} proves necessity.
+\end{proof}
+
+\newpage
+\section{From finite samples to a state}\label{sec:stats}
+The inversion has two distinct sources of error. Estimating $C$ requires repeated preparations. Solving \eqref{eq:objective} then requires numerical optimization. Both can be controlled in the same edge coordinates.
+
+\begin{proposition}[A finite-sample bound]\label{prop:stats}
+Suppose $K$ is canonical and the counts are ideal. Let $v_i=C_{ii}$ and $u_i=(v_i+6v_i^2)^{1/4}$. Use $r$ independent groups of $n$ trials, with $r$ odd. For each pair take the median $\widehat C_{ij}$ of the $r$ group means of $L_iL_j$. Recover the canonical state $\widehat K$ from $\widehat W_{ij}=\max(0,-2\widehat C_{ij})$. With probability at least $1-\binom d2 2^{-r}$,
+\begin{equation}\label{eq:sample}
+    -\log |\langle\psi_K,\psi_{\widehat K}\rangle|^2
+          \le \frac{2}{\sqrt n}\sum_{i<j}u_i u_j .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:phi} on a singleton gives $(1+2v_i\sin^2(t/2))^{-1}$, so $\E L_i^4=v_i+6v_i^2$. Cauchy--Schwarz bounds the variance of $L_iL_j$ by $u_i^2u_j^2$. For a group mean, the probability of error greater than $4u_iu_j/\sqrt n$ is at most $1/16$ by Chebyshev's inequality. If either variance vanishes the product is identically zero. A bad median requires at least half the independent groups to be bad. A union bound over subcollections gives $2^r(1/16)^{r/2}=2^{-r}$. Take the union over pairs and apply the deterministic fidelity estimate of Section~\ref{sec:inverse}.
+\end{proof}
+
+This bound is conservative and can deteriorate rapidly with system size or squeezing. It requires no independence across sites. For an approximate canonical solution $H$ compute its graph $U$ directly. Whatever method produced $H$, the triangle inequality in \eqref{eq:F} gives
+\[
+  2\sqrt{-\log |\langle\psi_K,\psi_H\rangle|^2}
+       \le \|\sqrt W-\sqrt{\widehat W}\|_2+
+             \|\sqrt{\widehat W}-\sqrt U\|_2 ,
+\]
+where the norm runs over unordered edges and roots are entrywise. The second term is an observable numerical residual. On the simultaneous estimation event used to prove \eqref{eq:sample}, the first term is at most $(8\sum_{i<j}u_i u_j/\sqrt n)^{1/2}$ by the same proof. The reconstruction program in the supplement uses a damped Newton method on positive edges and checks this residual.
+
+\paragraph{A numerical inverse.}
+For completeness, write $p_{ij}=-K_{ij}>0$ on active unordered edges and minimize minus half the logarithm of \eqref{eq:objective}. For the current iterate, let $G=K^{-1}$. Differentiation gives the gradient and Hessian
+\begin{align*}
+ g_{ij}&=G_{ij}-W_{ij}/p_{ij},\\
+ H_{ij,kl}&=G_{ik}G_{lj}+G_{il}G_{kj}
+             +\ind_{(i,j)=(k,l)}W_{ij}/p_{ij}^2 .
+\end{align*}
+Indeed $\partial G/\partial p_{kl}=G(E_{kl}+E_{lk})G$. A sufficiently small multiple of $\sqrt{W_{ij}}$ initializes the variables inside the positive definite domain. At each iteration solve $Hh=-g$, shorten the step to keep all active couplings positive and check positive definiteness by Cholesky factorization. The implementation also tests decrease of the objective up to rounding near the solution. The matrix $H$ is dense in the edges. The code is intended for small and moderate instances.
+
+For instance, give each edge of the complete bipartite graph in Theorem~\ref{thm:gap} unit weight. Starting with only this graph, the code recovers coupling $1/\sqrt5$ on every edge and squared modes $(1,5)$ across the two parts. A signed realization with coupling magnitude $1/\sqrt3$ gives $(3,3)$ instead. A small residual confirms agreement with the graph. It gives no independent test of the promise that the original state is canonical.
+
+\newpage
+\section{Verification and scope}\label{sec:verify}
+The supplement contains 22 Lean modules, a pinned build description, the compiler and kernel replay reports, and a numerical reconstruction program. The following are the main entry points. Names without a namespace are in \texttt{GaussianLoops}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.445\linewidth}p{.51\linewidth}@{}}
+\toprule
+Lean declaration & Statement checked\\
+\midrule
+\texttt{covariance\_bijection}\newline\texttt{unique\_realization}
+& Every weighted graph with nonnegative weights gives one canonical state.\\[3pt]
+\texttt{distance\_identity}\newline\texttt{covariance\_fidelity}
+& The distance identity and fidelity bound. Lean sums over ordered pairs and uses the factor $1/8$.\\[3pt]
+\texttt{charge\_cov\_laplacian}\newline\texttt{local\_determines\_global}
+& The covariance identity and recovery of $K$ from the moments in \eqref{eq:pair}.\\[3pt]
+\texttt{cut\_signal\_modes}\newline\texttt{modes\_from\_angles}
+& The rotation determinant, the product in \eqref{eq:phi} and spectral reconstruction at the points in \eqref{eq:interp}.\\[3pt]
+\texttt{joint\_marked\_expansion}
+& Convergent series \eqref{eq:levy}, including the average over all strings of fair marks.\\[3pt]
+\texttt{entropy$_2$\_bounds}\newline\texttt{FourGap.unbounded\_gap}
+& The mode bound $y_j\ge1$, both inequalities in \eqref{eq:extreme} and the unbounded four-site gap at identical covariance.\\[3pt]
+\texttt{HadamardExample.}\newline\texttt{counterexample}
+& Equal mode multisets through size three and distinct four-site purities in \eqref{eq:8}.\\[3pt]
+\texttt{RingExample.ring\_entropy}
+& Positivity and the exact gap in \eqref{eq:ring} on the first-site transversal for every even $m\ge4$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The build used Lean 4.34.1 and the Mathlib revision recorded in the supplement. Every project module also passed kernel replay with its imported dependencies. The reported axioms are propositional extensionality, classical choice and the quotient axiom.
+
+The formalization begins with finite matrices, the one-copy contractions and the spectral formulas for Gaussian moments. Operator identities, Gaussian integration, Williamson reduction, physical implementation and local unitary equivalence remain analytic inputs. The compound Poisson interpretation of the checked exponent, the optimality limit in Theorem~\ref{thm:bound}, the separability argument, the reduction from general ring cuts to the first-site transversal or a broken ring, the subsystem-size threshold and the statistical bound are proved on paper. 
+\paragraph{Numerical checks.}
+The reconstruction code solved 144 synthetic graph problems of sizes one through nine. The maximum Euclidean residual in the square roots of the edge weights was less than $9\cdot10^{-11}$. Further checks used 336 cuts for \eqref{eq:interp}, $87\,720$ marked walks for \eqref{eq:levy} with a trace-series tail bound, and all $4\,352$ cuts at $m=4,6$ for \eqref{eq:ring}. These are numerical checks on generated data. No experiment is reported.
+
+\paragraph{Status.}
+This is a research preprint. The proposed contributions are the graph inverse and stability theorems, the joint count interpretation of the marked walks and the sharp obstructions to recovery. Priority remains open. OpenAI Codex assisted with the mathematics, formalization, computations and writing. The work has not been peer reviewed.
+
+\newpage
+\begin{thebibliography}{99}\small
+\bibitem{HOC} A. Hertz, O. Oreshkov and N. J. Cerf, Multi-copy uncertainty observable inducing a symplectic-invariant uncertainty relation in position and momentum phase space, \arxiv{1907.09183}.
+\bibitem{FC} J. Fiur\'a\v{s}ek and N. J. Cerf, How to measure squeezing and entanglement of Gaussian states without homodyning, \arxiv{quant-ph/0311119}.
+\bibitem{CMC} L. Capizzi, S. Murciano and P. Calabrese, Full counting statistics and symmetry resolved entanglement for free conformal theories with interface defects, \arxiv{2302.08209}.
+\bibitem{ETRS} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders, Gaussian quantum marginal problem, \arxiv{quant-ph/0703225}.
+\bibitem{Fiedler} M. Fiedler, \href{https://dml.cz/handle/10338.dmlcz/126814}{Relations between the diagonal entries of an $M$-matrix and its inverse} (in Russian), \emph{Mat.-Fyz. \v{C}asopis} \textbf{12} (1962), 123--128.
+\bibitem{JS} C. R. Johnson and H. M. Shapiro, \href{https://doi.org/10.1137/0607069}{Mathematical aspects of the relative gain array}, \emph{SIAM J. Algebraic Discrete Methods} \textbf{7} (1986).
+\bibitem{FM} M. Fiedler and T. L. Markham, \href{https://doi.org/10.1016/j.laa.2011.03.054}{Combined matrices in special classes of matrices}, \emph{Linear Algebra Appl.} \textbf{435} (2011), 1945--1955.
+\bibitem{Cuts} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25512415}{Gaussian entanglement as a hypergraph cut. The unique role of R\'enyi order two}, Zenodo preprint (2026).
+\bibitem{PE} I. Peschel and V. Eisler, Reduced density matrices and entanglement entropy in free lattice models, \arxiv{0906.1663}.
+\bibitem{Weed} C. Weedbrook et al., Gaussian quantum information, \arxiv{1110.3234}.
+\bibitem{Links} S. Singha Roy, S. N. Santalla, G. Sierra and J. Rodr\'iguez-Laguna, Link representation of the entanglement entropies for all bipartitions, \arxiv{2103.08929}.
+\bibitem{LJ} Y. Le Jan, Markov loops, coverings and fields, \arxiv{1602.02708}.
+\end{thebibliography}
+\end{document}

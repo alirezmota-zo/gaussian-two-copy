@@ -1,0 +1,16 @@
+NumPy 2.3.5 seed 22517
+144 inverse problems, sizes 1 to 9. Maximum root-weight residual 8.57e-11
+72 sum-of-squares identities and global fidelity bounds passed.
+336 cuts passed the variance, entropy and angle tests. 45 arbitrary joint rotations passed.
+87720 marked walks. Log-signal error 1.33e-08 inside tail bound 8.23e-08.
+Four-site extremes and eight-site equalities passed. Four-site purities 0.7346938775510207 0.7500000000000002
+Ring m=4, t=0.99, entropy gap 2.570150 nats
+Ring m=4, t=0.99999, entropy gap 9.433529 nats
+Ring m=6, t=0.99, entropy gap 1.822560 nats
+Ring m=6, t=0.99999, entropy gap 8.622665 nats
+Ring m=8, t=0.99, entropy gap 1.331331 nats
+Ring m=8, t=0.99999, entropy gap 8.047395 nats
+4352 cuts verified the signed ring identity for m=4,6.
+28012 smaller subsystems passed across the three rings.
+Synthetic count trial, true weight 1, estimate 0.98940, coupling 0.70522
+All numerical checks passed.
