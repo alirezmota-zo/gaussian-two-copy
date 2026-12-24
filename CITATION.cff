@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this preprint or its accompanying proofs, please cite the exact revision."
+title: "Recovering Gaussian entanglement from two-copy fluctuations"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+version: "2026-12-24"
+date-released: 2026-12-24
+repository-code: "https://github.com/alirezmota-zo/gaussian-two-copy"
+url: "https://github.com/alirezmota-zo/gaussian-two-copy"
+keywords:
+  - Gaussian states
+  - two-copy fluctuations
+  - inverse problems
+  - entanglement
+  - signed covariance
+preferred-citation:
+  type: unpublished
+  title: "Recovering Gaussian entanglement from two-copy fluctuations"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/gaussian-two-copy"

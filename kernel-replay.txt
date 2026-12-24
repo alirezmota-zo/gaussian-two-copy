@@ -1,23 +1,34 @@
-Replaying Links
-Replaying MaxDefs
-Replaying LocalPos
-Replaying Attainment
-Replaying Stationary
-Replaying Existence
-Replaying Comparison
-Replaying Marginals
-Replaying Rigidity
-Replaying Charge
-Replaying ChargeGraph
-Replaying Rotation
-Replaying CutTransform
-Replaying Loops
-Replaying LoopSignal
-Replaying FairMarks
-Replaying Extremes
-Replaying FourGap
-Replaying Counterexample
-Replaying ShiftCycle
-Replaying CycleFactor
-Replaying RingEntropy
-All 22 modules passed LeanChecker.replayFromImports.
+Fresh source closure: 33/33 strict compilation and native LeanChecker replays verified.
+PASS Attainment: replaying Attainment
+PASS Charge: replaying Charge
+PASS ChargeGraph: replaying ChargeGraph
+PASS Comparison: replaying Comparison
+PASS Counterexample: replaying Counterexample
+PASS CutTransform: replaying CutTransform
+PASS CycleFactor: replaying CycleFactor
+PASS Existence: replaying Existence
+PASS Extremes: replaying Extremes
+PASS FairMarks: replaying FairMarks
+PASS FixedGaugeCard: replaying FixedGaugeCard
+PASS FourGap: replaying FourGap
+PASS FourSiteHarmonic: replaying FourSiteHarmonic
+PASS FourSiteInverseMinor: replaying FourSiteInverseMinor
+PASS Links: replaying Links
+PASS LocalPos: replaying LocalPos
+PASS LoopSignal: replaying LoopSignal
+PASS Loops: replaying Loops
+PASS Marginals: replaying Marginals
+PASS MaxDefs: replaying MaxDefs
+PASS Rigidity: replaying Rigidity
+PASS RingEntropy: replaying RingEntropy
+PASS Rotation: replaying Rotation
+PASS ShiftCycle: replaying ShiftCycle
+PASS SignedAffineMetric: replaying SignedAffineMetric
+PASS SignedAttainment: replaying SignedAttainment
+PASS SignedDistance: replaying SignedDistance
+PASS SignedFiberSelection: replaying SignedFiberSelection
+PASS SignedGauge: replaying SignedGauge
+PASS SignedGaugeCount: replaying SignedGaugeCount
+PASS SignedRotation: replaying SignedRotation
+PASS SignedStationary: replaying SignedStationary
+PASS Stationary: replaying Stationary

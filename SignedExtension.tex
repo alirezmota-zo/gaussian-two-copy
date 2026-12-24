@@ -1,0 +1,142 @@
+\section{The complete signed covariance fibre and its resolution}\label{sec:signed}
+The nonnegative interactions in Theorem~\ref{thm:main} also admit signed precision matrices. The sign condition therefore has two rather different roles: it makes an inverse unique, but is not required for realizing the data. Here we characterize the entire normalized fibre over a nonnegative interaction, then determine what the full two-copy law adds. The states are still centered pure real Gaussians of the form \eqref{eq:psi}, normalized by $K_{ii}=1$. In this section we do not assume $K_{ij}\leq0$. We use $G=K^{-1}$ and write $e=ij$ for unordered distinct pairs. Put $m=\binom d2$.
+
+\subsection{Closed signed branches}
+For a sign assignment $\sigma_e\in\{-1,1\}$, let
+\[
+ \mathcal C_\sigma=\{X\succeq0:X_{ii}=1,\ \sigma_e X_e\geq0\}.
+\]
+Define $K_\sigma(W)$ as the maximizer on this set of
+\begin{equation}\label{eq:signedobjective}
+ J_W(X)=\det X\prod_{e:W_e>0}(\sigma_e X_e)^{2W_e}.
+\end{equation}
+An omitted factor is one, including at zero magnitude.
+\begin{theorem}[All signed branches, including the boundary]\label{thm:signed}
+For every nonnegative $W$ and every $\sigma$, the maximum in \eqref{eq:signedobjective} exists and is unique. Its solution is positive definite and
+\[
+ a_e=\sigma_e K_e\geq0,\qquad g_e=-\sigma_e G_e\geq0,
+ \qquad a_e g_e=W_e.
+\]
+Conversely every positive definite unit-diagonal $K$ realizing $W$ is such a solution. Its multiplicity among the $2^m$ sign assignments is $2^{z(K)}$, where $z(K)=\#\{e:K_e=G_e=0\}$. In particular the normalized fibre contains at most $2^m$ distinct matrices, and exactly $2^m$ if every $W_e>0$.
+\end{theorem}
+\begin{proof}
+The chamber is closed, and its entries lie in $[-1,1]$ by two-by-two principal minors. For the symmetric zero-diagonal matrix $S$ whose off-diagonal signs are $\sigma$, $I+\delta S$ is a strictly positive competitor for sufficiently small positive $\delta$. Thus the continuous objective attains a positive maximum, necessarily at a positive definite matrix with positive $a_e$ whenever $W_e>0$.
+
+On the positive-objective domain, the logarithm is $\log\det K+2\sum_{W_e>0}W_e\log a_e$. This domain is convex. The second derivative of $\log\det K$ in a nonzero symmetric direction $D$ is $-\|K^{-1/2}D K^{-1/2}\|_F^2$, and each added term has nonpositive second derivative. Thus the log objective is strictly concave. At $a_e>0$ the derivative in that signed magnitude is $-2g_e+2W_e/a_e$, with the latter term omitted when $W_e=0$. It vanishes, so $a_e g_e=W_e$. At $a_e=0$ the weight is zero, and a small positive change of $a_e$ is feasible since $K>0$. The one-sided derivative $-2g_e$ is nonpositive. This proves the sign compatibility even on the boundary.
+
+Conversely, for a realizing $K$, choose $\sigma_e=\operatorname{sign} K_e$ when $K_e\ne0$; at a zero entry choose a sign with $\sigma_eG_e\leq0$. The displayed derivatives vanish on positive coordinates and are nonpositive on zero coordinates. Along the segment to any positive-objective competitor the initial derivative is therefore nonpositive; strict concavity proves uniqueness. The first choice is forced; the second is forced when $G_e\ne0$ and free otherwise. This is exactly the stated multiplicity.
+\end{proof}
+A zero observed weight need not mean a zero precision entry in the signed family. The preceding theorem covers both a nonzero precision entry with zero inverse entry and the reverse. In contrast, if a cut has no observed crossing weight, \eqref{eq:excess} forces each squared mode to be one. The Schur complement then gives $K_{AB}K_B^{-1}K_{BA}=0$, hence $K_{AB}=0$ and $G_{AB}=0$. Thus the whole signed inverse factorizes over the connected components of the observed graph.
+
+\begin{theorem}[Stable signed branches]\label{thm:signedstable}
+For any fixed $\sigma$, let $K=K_\sigma(W)$ and $H=K_\sigma(U)$. Then
+\[
+ -\log |\langle\psi_K,\psi_H\rangle|^2\leq
+ \tfrac14\sum_e(\sqrt{W_e}-\sqrt{U_e})^2,
+ \qquad
+ d_{\rm AI}(K,H)\leq\sqrt2
+ \left(\sum_e(\sqrt{W_e}-\sqrt{U_e})^2\right)^{1/2},
+\]
+where $d_{\rm AI}(K,H)=\|\log(K^{-1/2}HK^{-1/2})\|_F$ is the affine-invariant positive-definite matrix distance. Both constants are sharp as uniform constants. The branch is continuous on the closed weight cone, and real analytic on its strictly positive orthant.
+\end{theorem}
+\begin{proof}
+Write $b_e=\sigma_eH_e$ and $j_e=-\sigma_e(H^{-1})_e$, so all four magnitudes are nonnegative even at zero weights. The proof of \eqref{eq:square} applies verbatim with these magnitudes: the pointwise difference of squares is $(a_e-b_e)(g_e-j_e)$. Summing again gives $B/2$ for $B=\tr((K-H)(H^{-1}-K^{-1}))$. The overlap bound follows as before. If $\lambda_i$ are the eigenvalues of $K^{-1/2}HK^{-1/2}$, then
+\[
+ B=\sum_i(\lambda_i+\lambda_i^{-1}-2)
+ \geq\sum_i(\log\lambda_i)^2
+\]
+by $2(\cosh x-1)\geq x^2$. This proves the dimension-free metric bound directly from the exact square identity. The ratio $d_{\rm AI}^2/W$ for the two-site example following \eqref{eq:F} is $(\log^2(1+s)+\log^2(1-s))/(s^2/(1-s^2))\to2$; the overlap sharpness is the same example. Equivalently $-\log F=\sum_i\log\cosh(\tfrac12\log\lambda_i)\leq d_{\rm AI}^2/8$.
+
+Continuity follows also in the matrix norm from $B\geq\|K-H\|_F^2/d^2$ (all eigenvalues of $K,H$ are at most $d$). For completeness, direct optimization gives the same boundary statement: for $W_n\to W$, pass to a chamber limit of $K_\sigma(W_n)$. Comparison with any strictly interior positive competitor rules out a singular limit or a zero entry on a positive limiting weight. Terms with limiting weight zero have log-term limsup at most zero because $a_e\leq1$; the other terms converge. The limit is therefore at least as good as any such competitor. A positive-objective competitor with boundary entries is approximated by mixing in one strict interior matrix. Uniqueness gives the limit on the entire closed cone. On the positive orthant the stationary system is analytic, and its Hessian in magnitudes is strictly negative definite by the previous theorem. The implicit function theorem and uniqueness establish the claimed analytic branch.
+\end{proof}
+There are useful differential consequences inside the positive cone. Let $M=-\nabla_a^2\log J_W>0$ and $D=\diag(a_e)$. The stationary equations give $da=2M^{-1}D^{-1}dW$. The optimized log objective has gradient $2\log a$ and Hessian $4D^{-1}M^{-1}D^{-1}>0$ by differentiation. Each magnitude strictly increases with its \emph{own} weight, and the derivatives of log magnitudes are reciprocal under exchanging edge labels. No sign is implied for every cross derivative. On deleting weights, the reduced-support optimizer (where deleted entries are required to be zero) equals the original weak signed branch at those zero weights precisely when $-\sigma_eG_e\geq0$ on the deleted edges, by the one-sided condition. We do not assert an iteration bound for the numerical optimizer.
+
+\subsection{Local Gaussian equivalence of the fibre}
+Vertex sign switches $K\mapsto D K D$ with $D_{ii}\in\{-1,1\}$ preserve $W$ and act equivariantly on the branches. A simultaneous position--momentum swap is the normalized inverse
+\[
+ K\mapsto \diag(G_{ii}^{-1/2})\,G\,\diag(G_{ii}^{-1/2}).
+\]
+This too preserves $W$, and reverses all precision signs when the weights are strictly positive. The swap can independently be made on each observed component.
+\begin{samepage}
+\begin{theorem}[Exact Gaussian-unitary orbit classification]\label{thm:orbit}
+Within the normalized real family over any nonnegative $W$, two states are equivalent under local Gaussian unitaries precisely when their precisions are related by vertex switches and optional normalized inversion on each connected component of $W$. If $d\geq3$ and all weights are positive, the number of distinct local Gaussian-unitary classes is exactly $2^{m-d}$ (one at $d=3$, four at $d=4$).
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Both operations are local Gaussian unitaries. Conversely, local blocks of the covariance in vacuum units are $\diag(G_{ii},1)$ with $G_{ii}=1+\sum_j W_{ij}$. Normalize by the symplectic scaling $D_i=\diag(s_i^{-1},s_i)$ where $s_i=G_{ii}^{1/4}$. In these coordinates the local blocks are fixed scalar matrices. Any local symplectic map between the states is therefore a rotation $R_i$. An off-diagonal block is $\diag(a,b)$ with $a=G_{ij}/(s_i s_j)$, $b=K_{ij}s_i s_j$, so $ab=-W_{ij}$. The transformed cross block must be diagonal.
+
+If a nonzero block has distinct singular magnitudes, multiplying the cross-block congruence by its transpose on both sides shows that both rotations permute coordinate axes with signs and have the same swap parity. This includes rank-one blocks. Propagate through the positive-weight spanning tree of that component: a degenerate nonzero block has $b=-a$, so diagonal output requires $\theta_i+\theta_j\in\pi\mathbb Z$. This preserves discreteness and common parity. The resulting transformations are $\pm I$ or a common quarter-turn up to sign, precisely the two operations stated.
+
+If every nonzero cross block is degenerate, their support equals the positive-weight graph. All its edges require $\theta_i+\theta_j\in\pi\mathbb Z$. An odd cycle pins all angles to multiples of $\pi/2$, as above. In a bipartite component write $\theta_i=\epsilon_i\theta_0+k_i\pi$ with alternating $\epsilon_i=\pm1$. Although the rotations can be continuous, on every cross block their action is just multiplication by $(-1)^{k_i+k_j}$, again a vertex switch. The inverse is itself a switch in this case. Isolated sites are trivial. This proves the classification.
+
+In the dense case all $2^m$ sign assignments are different matrices. Gauge the star at a fixed vertex to positive signs; there are $m-d+1$ free signs left. Reversal followed by switching that vertex changes all these remaining signs. Fix one of them positive, leaving $m-d$ freely specified signs. These representatives are unique: preserving the positive star forces all switch signs on nonroot vertices equal to the root sign times the reversal sign, and preserving the chosen interior edge forces reversal to be trivial. This proves the count.
+\end{proof}
+The theorem concerns local Gaussian operations, not unrestricted local unitaries. In a sparse connected component of size $n\geq2$, let $F$ count distinct normalized matrices and let $F_0$ count those whose inverse is a vertex switch. The latter happens exactly when the observed graph is bipartite and every zero-weight edge has both precision and inverse entry zero: necessity follows from support and sign reversal, and sufficiency follows from bipartite switching and branch uniqueness. Vertex switching acts freely modulo the global sign since the positive-weight graph is connected. The orbit count is $(F+F_0)/2^n$ by the two-element inversion action on switch classes; component counts multiply. Theorem~\ref{thm:signed} gives the finite set and multiplicities even when a simple formula for $F$ is not available.
+
+\subsection{What the full population law distinguishes}
+Put $z_i=e^{\mathrm i\theta_i}$ and $Z=\diag(z_i)$. Conjugating the matrix $K_\theta$ in \eqref{eq:phi} by $\diag(e^{\mathrm i\theta_i/2})$ shows
+\begin{equation}\label{eq:laurent}
+ \Phi_K(\theta)^{-1}=\frac{\det(K+ZKZ^{-1})}{2^d\det K}
+ =2^{-d}\sum_{I,J:|I|=|J|}\det K_{I,J}\det G_{J,I}\frac{z_I}{z_J}.
+\end{equation}
+Here $z_I=\prod_{i\in I}z_i$, with determinants indexed in increasing order. To see the second equality, use the complementary-minor expansion for a determinant of a matrix sum, followed by Jacobi's inverse-minor identity; the two index-order signs cancel. Thus exponents of each variable belong to $\{-1,0,1\}$ and their sum is zero.
+
+For disjoint pairs $A=\{a,b\}$, $B=\{c,d\}$, the coefficient of $z_A/z_B$ is
+\[
+ 2^{-d}\sum_{S\subseteq[d]\setminus(A\cup B)}
+ \det K_{A\cup S,B\cup S}\det G_{B\cup S,A\cup S}.
+\]
+In dimension four there is just one summand. Let $h$ denote this coefficient. Direct expansion gives
+\begin{align}
+ Z_{AB}&=W_{ac}W_{bd}+W_{ad}W_{bc}-16h\
+ &=K_{ac}K_{bd}G_{ad}G_{bc}+K_{ad}K_{bc}G_{ac}G_{bd}.\label{eq:contrast}
+\end{align}
+Both terms on the second line have the sign of the corresponding four-cycle product of the precision signs, when all weights are positive. In particular
+\[
+ |Z_{AB}|\geq2\sqrt{W_{ac}W_{bd}W_{ad}W_{bc}}.
+\]
+This is an exact sign test without an exceptional set. The coefficient $h$ can in fact be obtained from the cut alone: its reciprocal signal is $1+T\sin^2(t/2)+Q\sin^4(t/2)$ where $Q=\det(K_{AB})^2/\det K$ by the Schur complement. The $+2$ Fourier coefficient is $Q/16$, and only the displayed four-label exponent has frequency $+2$ on the pair $A$. Equivalently, $\det G_{BA}=\det K_{BA}/\det K$ by the block inverse identity. Thus the three pair-cut spectra (or the fourth cumulants and variance) and $W$ distinguish all four classes in dimension four.
+
+\begin{theorem}[Generic identification by the joint law]\label{thm:genericlaw}
+For $d\geq4$, on a full-measure open dense subset of strictly positive weight data, the full joint two-copy population law determines the local Gaussian-unitary class in Theorem~\ref{thm:orbit}. In dimension four this holds for every strictly positive weight vector. In any dimension the generic population reconstruction can use at most $9m+81(m-d)$ classical Fourier values when $d\geq4$, with no new optical measurement setting.
+\end{theorem}
+\begin{proof}
+For $W=t^2 w$ with fixed strictly positive $w$ and $t\downarrow0$, $\tr K=d$ and $\tr G=d+2t^2\sum_e w_e$ give $\sum_i(\lambda_i(K)-1)^2/\lambda_i(K)=2t^2\sum_e w_e$. As $\lambda_i(K)\leq d$, $K=I+O(t)$ in matrix norm. The inverse expansion and edge equations yield $K_e=t\sigma_e\sqrt{w_e}+O(t^2)$ and $G_e=-t\sigma_e\sqrt{w_e}+O(t^2)$. In each complementary cross minor of \eqref{eq:laurent}, order its common indices $S$ first. Their principal block is $I+O(t)$; eliminating it leaves the two-by-two cross block with the stated first-order entries. Row and column reorder signs cancel between the two determinants. The coefficient thus equals
+\[
+ \frac{t^4}{16}
+ (\sigma_{ac}\sigma_{bd}\sqrt{w_{ac}w_{bd}}-
+  \sigma_{ad}\sigma_{bc}\sqrt{w_{ad}w_{bc}})^2+O(t^5).
+\]
+The factor $1/16$ counts the $2^{d-4}$ common subsets. A differing four-cycle sign changes this leading square by a nonzero amount.
+
+To see completeness of the cycle tests, take the ratio of two sign patterns and make its star at vertex $1$ positive. If all four-cycle products agree, the cycle $1-i-j-k-1$ gives equality of ratio signs on internal edges $ij,jk$. The line graph of the complete graph on the remaining vertices is connected; hence all its edge signs are common, which is exactly the residual global reversal. It suffices to test a spanning tree of that line graph, with $m-d$ edges. Each chosen test is related to a four-cycle and can be recovered from four-coordinate angles with the other angles set to zero. The corresponding coefficient of the restricted Laurent polynomial sums over full exponents having the prescribed four signs. Any extra nonzero outside exponent needs an extra positive and negative index, and the corresponding two minors are both $O(t^3)$ or smaller. Indeed after eliminating their common $I+O(t)$ block the cross minor has size at least three and entries $O(t)$. Their products are $O(t^6)$, so the leading contrast is unchanged.
+
+Every branch is analytic on the connected positive orthant. For any pair of inequivalent signs there is a selected coefficient with nonzero leading difference, hence its analytic difference is not identically zero. Its zero set is closed relative to the orthant, Lebesgue-null and has empty interior. Exclude the finite union over pairs of classes. All classes then have distinct selected signals. The converse invariance of the law follows from the local-invariant rotation generators. In dimension four \eqref{eq:contrast} gives the stronger unconditional assertion.
+
+For just two selected angular coordinates the reciprocal signal has each exponent in $\{-1,0,1\}$. Its mixed Hessian at zero gives $C_{ij}$, since the mean is zero and $\Phi(0)=1$. Use the three equally spaced angles $2\pi\{0,1,2\}/3$ at each coordinate to recover those coefficients exactly by a $9$-point discrete Fourier transform. Likewise $81$ values on a selected four-coordinate grid recover its desired coefficient. These are transformations of the same count sample, not distinct physical probes. Summing over pairs and the spanning tree gives the asserted bound.
+\end{proof}
+
+\subsection{Finite-data recovery on separated compact domains}
+The bounded Fourier statistics make a finite-shot implementation possible without moment truncation. If $\sum_e W_e\leq M_0$, AMGM and $\tr G=d+2\sum W_e$ give $\Phi_K(\theta)\geq\det K\geq p_*=(d/(d+2M_0))^d$, since $\det K_\theta\leq1$ by AMGM. For any of the finite grids above (or the complete $3^{d-1}$ grid with $\theta_d=0$), estimate $\Phi$ by empirical averages of $\cos(\theta\cdot L)$ and clip them below at $p_*/2$. If the largest raw error is $\varepsilon$, each reciprocal error is at most $2\varepsilon/p_*^2$ and each Fourier coefficient L-infinity error has the same bound by the normalized transform. Hoeffding and union bound over $g$ grid points give probability at most $2g\exp(-N\varepsilon^2/2)$ for the simultaneous raw error to exceed $\varepsilon$ after $N$ independent shots. For the complete grid set $\theta_d=0$ and reconstruct the first $d-1$ exponent coordinates by the finite transform; assign $\xi_d=-\sum_{i<d}\xi_i$ and discard coefficients incompatible with $\xi\in\{-1,0,1\}^d$. Only charge residues modulo three are needed for these grids.
+
+From the coefficients $a_\xi$ of the complete grid or of the corresponding pair grid, $C_{ij}=-\sum_\xi a_\xi\xi_i\xi_j$ and $W_{ij}=-2C_{ij}$. For the complete grid the sum is only over $\xi\in\{-1,0,1\}^d$ with $\sum_i\xi_i=0$; for a restricted pair grid it is over its two-coordinate exponents. Consequently the estimated weights have maximum error at most $4g\varepsilon/p_*^2$. Clamp to a known positive box $[w_-,w_+]^m$, with $w_->0$, which cannot increase errors. Integrating the union-bound tail gives $\E\varepsilon_{\rm actual}^2\leq2(\log(2g)+1)/N$, and thus $\E\|\widehat W-W\|_2^2=O(N^{-1})$ for fixed dimension and box.
+
+Take a compact subset $\mathcal D$ of this box outside the exceptional union of Theorem~\ref{thm:genericlaw}, and consider one sign representative per class. Let $f_\sigma(W)$ denote its selected Fourier coefficient vector. Then $\Delta=\min_{W\in\mathcal D,\,\sigma\ne\tau}\|f_\sigma(W)-f_\tau(W)\|_\infty>0$ by continuity and the generic identification theorem. The branch is Lipschitz in weights on the box by Theorem~\ref{thm:signedstable}; the signal maps have bounded derivatives there. At $\widehat W$, evaluate each branch's exact signals and choose the nearest in $\ell_\infty$ to the estimated feature vector. An error of at most one eighth the minimum separation in each of the empirical and induced branch signals guarantees the correct class. The preceding bound makes failure exponentially small in $N$. On the correct class, compare the aligned normalized representatives; the overlap loss obeys $1-F\leq-\log F\leq\|\widehat W-W\|_2^2/(16w_-)$. With loss at most one on the remaining event, expected infidelity is $O(N^{-1})$ on this compact separated subset. These are not uniform guarantees approaching zero weights or exceptional data. Nor does the statement establish a general minimax lower bound or a finite numerical iteration guarantee. At $d=4$ the explicit contrast margin $2w_-^2$ removes the exceptional-set restriction.
+
+\paragraph{Synthetic check.}
+The new supplementary code uses two dense four-site weight vectors, A=$(0.12,0.15,0.18,0.10,0.14,0.16)$ and B=$(0.42,0.35,0.51,0.30,0.45,0.38)$ in lexicographic edge order. For each of the four sign classes, compute the 27-point law of the first three charge residues modulo three via the finite inverse transform and simulate 40 multinomial draws at each of three shot counts. A damped Newton solve supplies the signed reconstruction after the finite reciprocal transform, weight clipping to $[0.04,1]^6$ and contrast classification. All arithmetic and samples are synthetic and floating point; no physical experiment is claimed. The maximum truth residual is below $5.2\cdot10^{-14}$ and no reconstruction failed.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Weights&Shots&Correct of 160&Mean weight error&Mean infidelity\\
+\midrule
+A&1,000&140&0.06928&0.02400\\
+A&10,000&160&0.02019&0.000159\\
+A&100,000&160&0.00634&0.0000162\\
+B&1,000&154&0.25960&0.02088\\
+B&10,000&160&0.08002&0.000755\\
+B&100,000&160&0.02528&0.0000723\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each infidelity compares normalized sign representatives; when class is correct these are gauge aligned. For wrong classes the reported distance does not minimize over arbitrary local operations. This illustration does not replace the analytic finite-data bound.

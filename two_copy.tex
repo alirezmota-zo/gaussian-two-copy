@@ -40,7 +40,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian entanglement, quantum margi
 \newcommand{\Id}{\mathrm I}
 \title{Recovering Gaussian entanglement\\from two-copy fluctuations}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\date{24 December 2026}
 \begin{document}
 \maketitle
 
@@ -49,7 +49,7 @@ Mix two identical copies of an oscillator array at each site and record the diff
 
 For pure real Gaussian wavefunctions with nonpositive off-diagonal precision entries, we prove an exact inverse theorem. Twice the measured covariance is a graph Laplacian. Every nonnegative weighted graph occurs, and each determines a unique wavefunction up to local dilations. The same graph can be obtained from second and third moments of reductions on at most two sites. An exact sum-of-squares identity bounds the global loss of fidelity by the squared distance between square roots of edge weights.
 
-With mixed signs, identical covariances can realize opposite sharp extremes of the R\'enyi-2 entropy at fixed variance. Given all subsystem spectra up to size $k$, the least $k$ sufficient to recover every cut spectrum rises from two to $d/2$ when the sign restriction is removed ($d=8,12,16,\ldots$). One sign on a ring can change a half-system entropy by an arbitrarily large amount while preserving every smaller spectrum. The full counting law retains all cut spectra. In the sign-restricted family it is the law of a Poisson sum of marked walks. We verify the main matrix results in Lean.
+With mixed signs, identical covariances can realize opposite sharp extremes of the R\'enyi-2 entropy at fixed variance. Given all subsystem spectra up to size $k$, the least $k$ sufficient to recover every cut spectrum rises from two to $d/2$ when the sign restriction is removed ($d=8,12,16,\ldots$). One sign on a ring can change a half-system entropy by an arbitrarily large amount while preserving every smaller spectrum. The full counting law retains all cut spectra. For every nonnegative interaction the entire signed normalized fibre has at most $2^m$ representatives, $m=d(d-1)/2$. On the strictly positive cone there are exactly $2^{m-d}$ local Gaussian-unitary classes ($d\geq3$), each inverse branch is sharply stable in affine-invariant distance, and the joint law distinguishes the classes generically using quadratically many classical Fourier values. Four sites admit exact, exception-free recovery from cut signals. In the sign-restricted family the law is a Poisson sum of marked walks. We verify finite matrix results in Lean and give a bounded-statistic reconstruction with synthetic checks.
 \end{abstract}
 
 \noindent\textbf{Keywords} \quad Gaussian entanglement, two-copy measurement, graph Laplacian, full counting statistics, Gaussian marginal problem, combined matrix.\\
@@ -103,7 +103,7 @@ One concentrates all the excess in a single mode. The other divides it equally. 
 \paragraph{Relation to earlier work.}
 Hertz, Oreshkov and Cerf \cite{HOC} studied the single-site rotation observable, its symplectic invariance and its optical implementation. Fiur\'a\v{s}ek and Cerf \cite{FC} designed direct measurements of two-mode invariants. Capizzi, Murciano and Calabrese \cite[Sec.~3]{CMC} relate charge statistics to the spectral determinant for a complex boson. The Gaussian marginal problem of Eisert, Tyc, Rudolph and Sanders \cite{ETRS} asks about compatibility of single-mode spectra with a joint spectrum. Here we use the cross-covariances of the rotation generators to recover a representative of the entire state.
 
-In matrix terminology, $K\circ K^{-1}=I+\Lap(W)$ is the \emph{combined matrix} or relative gain array of symmetric $K$, with $\circ$ the entrywise product. Fiedler \cite{Fiedler} treats diagonal data for $M$-matrices and their inverses. In our normalization this specifies weighted degrees. Johnson and Shapiro \cite{JS} study the relative gain array map, and Fiedler and Markham \cite{FM} study combined matrices in special classes. Our inverse problem prescribes the entire array on the symmetric positive definite $M$-matrix class. We give a variational construction and a quantitative inverse estimate. Section~\ref{sec:loop} connects the result to the hypergraph representation in \cite{Cuts}. Here the graph cut gives a sum of squared modes. Inverting the graph recovers the individual modes.
+In matrix terminology, $K\circ K^{-1}=I+\Lap(W)$ is the \emph{combined matrix} or relative gain array of symmetric $K$, with $\circ$ the entrywise product. Fiedler \cite{Fiedler} treats diagonal data for $M$-matrices and their inverses. In our normalization this specifies weighted degrees. Johnson and Shapiro \cite{JS} study the relative gain array map, and Fiedler and Markham \cite{FM,FM88} study combined matrices in special classes and the range of the positive definite relative gain array. Our inverse problem prescribes the entire array on the symmetric positive definite $M$-matrix class. We give a variational construction and a quantitative inverse estimate. Section~\ref{sec:loop} connects the result to the hypergraph representation in \cite{Cuts}. Here the graph cut gives a sum of squared modes. Inverting the graph recovers the individual modes.
 
 \section{What the two copies measure}\label{sec:measurement}
 
@@ -282,6 +282,7 @@ The weighted traversal determinant has a classical antecedent in Le Jan \cite{LJ
 
 The same graph can now be read in three ways. Its weights come from two-copy covariances, from low moments in \eqref{eq:pair}, and from expected traversal counts. Indeed applying $P_{ij}\partial_{P_{ij}}$ to $-\log\det(I-P)$ with $P_{ij}$ and $P_{ji}$ temporarily independent gives $P_{ij}G_{ji}=W_{ij}$, the expected number of directed steps $i\to j$. The expansion is analytic locally since $\rho(P)<1$. In this family those first moments of traversals fix the whole marked ensemble through Theorem~\ref{thm:main}.
 
+\input{SignedExtension}
 \section{Identical fluctuations, different entanglement}\label{sec:gap}
 
 \subsection{The two extremes at fixed variance}
@@ -380,7 +381,6 @@ Suppose one is given all reduced spectra on at most $k$ sites and wants all nonz
 For canonical states, \eqref{eq:pair} and Theorem~\ref{thm:main} give sufficiency. Two distinct perfect matchings of unit weight on four sites, with other vertices isolated, have the same weighted degrees and hence the same singleton spectra by \eqref{eq:excess}. A pair matched in only one graph has different $D$ in the two graphs. In the unrestricted case, purity makes $d/2$ sufficient by complementarity of the nonzero spectra. Proposition~\ref{prop:ring} proves necessity.
 \end{proof}
 
-\newpage
 \section{From finite samples to a state}\label{sec:stats}
 The inversion has two distinct sources of error. Estimating $C$ requires repeated preparations. Solving \eqref{eq:objective} then requires numerical optimization. Both can be controlled in the same edge coordinates.
 
@@ -414,9 +414,8 @@ Indeed $\partial G/\partial p_{kl}=G(E_{kl}+E_{lk})G$. A sufficiently small mult
 
 For instance, give each edge of the complete bipartite graph in Theorem~\ref{thm:gap} unit weight. Starting with only this graph, the code recovers coupling $1/\sqrt5$ on every edge and squared modes $(1,5)$ across the two parts. A signed realization with coupling magnitude $1/\sqrt3$ gives $(3,3)$ instead. A small residual confirms agreement with the graph. It gives no independent test of the promise that the original state is canonical.
 
-\newpage
 \section{Verification and scope}\label{sec:verify}
-The supplement contains 22 Lean modules, a pinned build description, the compiler and kernel replay reports, and a numerical reconstruction program. The following are the main entry points. Names without a namespace are in \texttt{GaussianLoops}.
+The supplement contains the original 22 Lean modules and additive signed-fibre verification, with a pinned build description, compiler and kernel replay reports, and numerical reconstruction programs. The following are the main entry points. Names without a namespace are in \texttt{GaussianLoops}.
 
 \begin{center}\small
 \begin{tabular}{@{}p{.445\linewidth}p{.51\linewidth}@{}}
@@ -446,22 +445,60 @@ Lean declaration & Statement checked\\
 The build used Lean 4.34.1 and the Mathlib revision recorded in the supplement. Every project module also passed kernel replay with its imported dependencies. The reported axioms are propositional extensionality, classical choice and the quotient axiom.
 
 The formalization begins with finite matrices, the one-copy contractions and the spectral formulas for Gaussian moments. Operator identities, Gaussian integration, Williamson reduction, physical implementation and local unitary equivalence remain analytic inputs. The compound Poisson interpretation of the checked exponent, the optimality limit in Theorem~\ref{thm:bound}, the separability argument, the reduction from general ring cuts to the first-site transversal or a broken ring, the subsystem-size threshold and the statistical bound are proved on paper. 
+\paragraph{Additive signed verification.}
+The eleven additional modules in namespace \texttt{SignedFiber} check the following statements on the same pinned toolchain. In particular the boundary inverse is not inferred from a positive-weight limit: its one-sided KKT condition is checked directly.
+\begin{center}\small
+\begin{tabular}{@{}p{.52\linewidth}p{.43\linewidth}@{}}
+\toprule
+Lean declaration & Statement checked\\
+\midrule
+\texttt{positive\_maximizer}\newline
+\texttt{actual\_signed\_stationary}\newline
+\texttt{actual\_signed\_chamber\_unique\_realization}
+& Actual PSD weak-sign compact chamber, positive-objective attainment, rank-two edge derivative, one-sided zero-entry KKT and unique compatible precision for every nonnegative input; arbitrary finite label type.\\[3pt]
+\texttt{actual\_fiber\_has\_sign}\newline
+\texttt{edge\_sign\_unique\_or\_zero}
+& Every actual unit-diagonal SPD matrix with nonnegative interaction has a compatible sign; edge sign uniqueness unless both entries vanish.\\[3pt]
+\texttt{actual\_signed\_distance\_identity}\newline
+\texttt{actual\_signed\_log\_fidelity}
+& Actual ordered-pair trace distance identity and overlap bound on common compatible branches.\\[3pt]
+\texttt{log\_sq\_le\_sym\_inverse}\newline
+\texttt{affine\_metric\_squared\_bound}
+& Scalar logarithmic divergence inequality and finite eigenvalue sum under the supplied trace bound.\\[3pt]
+\texttt{rotation\_distinct\_axes}\newline
+\texttt{rotation\_degenerate\_propagation}\newline
+\texttt{rotation\_degenerate\_triangle}
+& Exact two-axis rotation equations, nondegenerate pinning and degenerate triangle algebra.\\[3pt]
+\texttt{four\_cycle\_gauge}\newline
+\texttt{fixed\_gauge\_unique}\newline
+\texttt{fixed\_sign\_card}
+& Four-cycle gauge lemma on arbitrary label type, uniqueness of fixed-star/fixed-edge representative, counting free Boolean coordinates.\\[3pt]
+\texttt{actual\_cut\_highest\_coefficient}\newline
+\texttt{actual\_cross\_inverse\_minor}\newline
+\texttt{actual\_four\_cycle\_contrast}
+& Actual $4\times4$ cleared determinant leading coefficient, block-inverse cross minor identity with invertible principal block, signed dense four-site contrast.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The eigenvalue interpretation of the affine metric, sharpness limits, analytic implicit-function and exceptional-set arguments, general Laurent minor expansion, full Gaussian-unitary identification and componentwise counting assembly, and finite-data theorem are written proofs, not claimed as end-to-end Lean. The quantum operator and measurement assumptions remain explicit. The new synthetic four-site benchmark is separate from formal verification.
+
 \paragraph{Numerical checks.}
-The reconstruction code solved 144 synthetic graph problems of sizes one through nine. The maximum Euclidean residual in the square roots of the edge weights was less than $9\cdot10^{-11}$. Further checks used 336 cuts for \eqref{eq:interp}, $87\,720$ marked walks for \eqref{eq:levy} with a trace-series tail bound, and all $4\,352$ cuts at $m=4,6$ for \eqref{eq:ring}. These are numerical checks on generated data. No experiment is reported.
+The reconstruction code solved 144 synthetic graph problems of sizes one through nine. The maximum Euclidean residual in the square roots of the edge weights was less than $9\cdot10^{-11}$. Further checks used 336 cuts for \eqref{eq:interp}, $87\,720$ marked walks for \eqref{eq:levy} with a trace-series tail bound, and all $4\,352=2^8+2^{12}$ cuts on the two signed ring sizes $m=4,6$ at $t=0.91$ for \eqref{eq:ring}. These are numerical checks on generated data. No experiment is reported.
 
 \paragraph{Status.}
-This is a research preprint. The proposed contributions are the graph inverse and stability theorems, the joint count interpretation of the marked walks and the sharp obstructions to recovery. Priority remains open. OpenAI Codex assisted with the mathematics, formalization, computations and writing. The work has not been peer reviewed.
+This is a research preprint. The proposed contributions are the graph inverse and stability theorems, the joint count interpretation of the marked walks and the sharp obstructions to recovery. This revision adds the full signed covariance fibre, sharp affine-invariant branch stability and the Gaussian-unitary orbit and generic joint-law recovery results. The range problem was studied by Johnson and Shapiro \cite{JS} and, in dimension three, by Fiedler and Markham \cite{FM88}; the restricted inverse for tridiagonal Toeplitz matrices was studied by Cantó, Cantó and Urbano \cite{CCU}. The search does not establish historical priority, and full texts of the two earlier SIAM papers were unavailable. The attractive inverse was already established in the preceding version and is shared with the separate Rényi-cut investigation. The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computations, literature review and drafting; Google Gemini assisted with mathematical critique and refinement. The work has not been peer reviewed.
 
-\newpage
 \begin{thebibliography}{99}\small
 \bibitem{HOC} A. Hertz, O. Oreshkov and N. J. Cerf, Multi-copy uncertainty observable inducing a symplectic-invariant uncertainty relation in position and momentum phase space, \arxiv{1907.09183}.
 \bibitem{FC} J. Fiur\'a\v{s}ek and N. J. Cerf, How to measure squeezing and entanglement of Gaussian states without homodyning, \arxiv{quant-ph/0311119}.
 \bibitem{CMC} L. Capizzi, S. Murciano and P. Calabrese, Full counting statistics and symmetry resolved entanglement for free conformal theories with interface defects, \arxiv{2302.08209}.
 \bibitem{ETRS} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders, Gaussian quantum marginal problem, \arxiv{quant-ph/0703225}.
 \bibitem{Fiedler} M. Fiedler, \href{https://dml.cz/handle/10338.dmlcz/126814}{Relations between the diagonal entries of an $M$-matrix and its inverse} (in Russian), \emph{Mat.-Fyz. \v{C}asopis} \textbf{12} (1962), 123--128.
-\bibitem{JS} C. R. Johnson and H. M. Shapiro, \href{https://doi.org/10.1137/0607069}{Mathematical aspects of the relative gain array}, \emph{SIAM J. Algebraic Discrete Methods} \textbf{7} (1986).
+\bibitem{JS} C. R. Johnson and H. M. Shapiro, \href{https://doi.org/10.1137/0607069}{Mathematical aspects of the relative gain array ($A\circ A^{-T}$)}, \emph{SIAM J. Algebraic Discrete Methods} \textbf{7} (1986), 627--644.
 \bibitem{FM} M. Fiedler and T. L. Markham, \href{https://doi.org/10.1016/j.laa.2011.03.054}{Combined matrices in special classes of matrices}, \emph{Linear Algebra Appl.} \textbf{435} (2011), 1945--1955.
-\bibitem{Cuts} A. R. Motavalli, \href{https://doi.org/10.5281/zenodo.25512415}{Gaussian entanglement as a hypergraph cut. The unique role of R\'enyi order two}, Zenodo preprint (2026).
+\bibitem{FM88} M. Fiedler and T. L. Markham, \href{https://doi.org/10.1137/0609028}{On the range of the Hadamard product of a positive definite matrix and its inverse}, \emph{SIAM J. Matrix Anal. Appl.} \textbf{9} (1988), 343--347.
+\bibitem{CCU} B. Cantó, R. Cantó and A. M. Urbano, \href{https://doi.org/10.3390/axioms14050375}{Combined matrix of a tridiagonal Toeplitz matrix}, \emph{Axioms} \textbf{14} (2025), 375.
+\bibitem{Cuts} A. R. Motavalli, \href{https://github.com/alirezmota-zo/gaussian-renyi-cuts}{Gaussian entanglement as a hypergraph cut. The unique role of R\'enyi order two}, preprint (2026).
 \bibitem{PE} I. Peschel and V. Eisler, Reduced density matrices and entanglement entropy in free lattice models, \arxiv{0906.1663}.
 \bibitem{Weed} C. Weedbrook et al., Gaussian quantum information, \arxiv{1110.3234}.
 \bibitem{Links} S. Singha Roy, S. N. Santalla, G. Sierra and J. Rodr\'iguez-Laguna, Link representation of the entanglement entropies for all bipartitions, \arxiv{2103.08929}.

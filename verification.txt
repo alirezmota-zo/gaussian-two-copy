@@ -1,71 +1,103 @@
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
-Using a fresh output directory with prebuilt Mathlib and dependencies.
-Checking Links.lean
-Checking MaxDefs.lean
-Checking LocalPos.lean
-'GaussianLoops.eventually_posDef_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Attainment.lean
+source modules 33 worker cap 6 one Lean thread each
+PASS CycleFactor 47defb2bae3992fc2bf97eb7c6c3689c8b0ea22b343e8b997125751b10ed2042
+PASS Links fc8bcc56fb8de25ebf342c76c7dfd123b53ebd972136f0e225a9efc0f8eb5da9
+PASS Comparison 06a5380fa452f12805e30eb36213e698860ef619aaa68e7d19abcae640d1419e
+PASS FourSiteInverseMinor 1f2ef8f784057ca921dcb455d41d7512cfdec165a3e3e874d6e9feb8b832c1af
+PASS FixedGaugeCard 50516d7b22c43af1a592600da93ac9ad321446989c40b9c1def255991e19ed00
+PASS FourSiteHarmonic cd889510433586f78557e0633c7ac43ffc5691ed38052e661d34fbf567854bf8
+PASS Loops a6c109c3cb45aaae2a3fb4969df74a1c26c5143e54fd35501656b8ac39e7abf4
+PASS MaxDefs b91f0994ccba1921d53b334dae3deb7256298aade6bf7e58d3b8f854780daa25
+PASS Marginals 1a5e9c759e85df16ac6de0b9312ec5785298dc4608cdf929ece623ab9e35e7c5
+PASS Rotation c603884c4e421182f47813d974a1f78f1c8e7ceec79086e692c0f69b148e35ab
+PASS LocalPos 86e32d1a6345414e676a20a8e711a07782dced97f219192b6407060c374e5435
+PASS Charge 59e1c2270dcb7fc408367c1f3cf0b2089fcdc502b3dddcde1c032da3e0410a51
+PASS SignedAffineMetric 3e3c98e4dbe72b660617d9d497461c480614f7a1a58cbad9372a1e2246507188
+PASS SignedGauge 69ffb39c0d7c3855dcc5dde33c61886431385cfde5c3c2d62a6a8cc0575c996d
+PASS SignedRotation 03dc4906340199996b837efb4a22fc136d6d5b7f2b7ec847fdcf660e76874a73
+PASS Counterexample 1f4fa075b7c4f905c8e141b6d14d7504080365988062a488d029f2001f2cd513
+PASS Attainment aa75d12858334203f7d750cf81673993089da9988902cdf9ab6aba87984f8713
+PASS CutTransform 3c449cb9e91e71973f01739690794fe362262621a5fff6efaddf3d0249b55809
+PASS Extremes 772133fe0aa9966793513c5418c05a76737416e4c3f100a2f04a64a5725609f8
+PASS Rigidity 83b33ba9dc625aec36d6b3a4366b875417a03ce2880c9a3cd3bd78f10ee2c929
+PASS ShiftCycle 74d394edf067d4663365fd142a121a9a3a32f8f9b044250e379eb5b671900941
+PASS SignedAttainment cad51e0335ab9a5fd76f87eb1b0d3c74bff810658e0ab9b02ea7985a404e601f
+PASS LoopSignal 89c335b1560cd1839edf5479f8cb221f1e314d9ba57584a8e6e12b09b534422c
+PASS FourGap 0797bc514f4b2253f13b696a5516741330a210f1353719e55d4c2dff4e33b8e9
+PASS RingEntropy d1ca64a175aa70a9c140aa5591cd5b7248edcf8552c2a1fffce125015c87c932
+PASS SignedGaugeCount 6c579432957c4ae14b59aa34ebe0aab5de4f7917c4525ae10af83cff04b10072
+PASS SignedDistance 36b2eca6367f31aafdc3a47284a8e496d4b36770c4b1bc595e001a6878e45efc
+PASS Stationary 3c38557e4f1c892b044902781506710d7437be22b466db417c40252f5f05eb01
+PASS FairMarks 03d9b3a27c913c895fe76d0b64d68621512067287b798ff19334269613585b19
+PASS Existence 042657ad3bb5b4ef6ae072e54d12bb084b7cb62f6b46a9e5b72cc0164fc0fa9f
+PASS SignedFiberSelection 09ea61feb3cef3b19437f7aab5d692763d6cc54af5c9be0e4d14d37aff77cd97
+PASS SignedStationary 0a00240febfc67fec6558d460aab8f5cdca14fd7790f172995d0a49113801280
+PASS ChargeGraph 15455f55ff642f71ec8c2b485dec8ac1a181a4c2066c355c70cb4c99834a5395
+COMPLETE 33 strict + native modules
+
+Strict compiler/axiom reports, exact source-only build:
+
+[Attainment.strict]
 'GaussianLoops.positive_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Stationary.lean
-'GaussianLoops.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Existence.lean
-'GaussianLoops.exists_interaction_support' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.exists_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.exists_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Comparison.lean
-'GaussianLoops.eq_of_discrepancy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.log_fidelity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Marginals.lean
-'GaussianLoops.excess_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.interaction_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.singleton_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.observed_eq_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.observed_injective_data' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Rigidity.lean
-'GaussianLoops.Canonical.support' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.distance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.local_determines_global' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.fidelity_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Charge.lean
+
+[Charge.strict]
 'GaussianLoops.charge_moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.interaction_eq_of_charge_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.charge_cov_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.charge_variance_eq_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking ChargeGraph.lean
+
+[ChargeGraph.strict]
 'GaussianLoops.canonical_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.unique_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.covariance_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.covariance_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.covariance_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Rotation.lean
-'GaussianLoops.rotation_half_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.rotationMean_det' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.twist_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.rotationMean_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.rotation_sqrt_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking CutTransform.lean
+
+[Comparison.strict]
+'GaussianLoops.eq_of_discrepancy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.log_fidelity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Counterexample.strict]
+'HadamardExample.small_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardExample.small_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardExample.four_purities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadamardExample.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CutTransform.strict]
 'GaussianLoops.cut_signal_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.modes_from_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Loops.lean
-'GaussianLoops.hasSum_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking LoopSignal.lean
-'GaussianLoops.Canonical.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.joint_walk_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking FairMarks.lean
-'GaussianLoops.fairProduct_open' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.fairProduct_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.joint_fair_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.fairAverage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.joint_marked_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Extremes.lean
+
+[CycleFactor.strict]
+'GaussianLoops.cycle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_det_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_det_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_entropy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_log_det_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Existence.strict]
+'GaussianLoops.exists_interaction_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.exists_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.exists_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Extremes.strict]
 'GaussianLoops.spectral_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.spectral_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.modes_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.entropy₂_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.entropy₂_active_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking FourGap.lean
+
+[FairMarks.strict]
+'GaussianLoops.fairProduct_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.fairProduct_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.joint_fair_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.fairAverage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.joint_marked_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FixedGaugeCard.strict]
+'SignedFiber.fixed_sign_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FourGap.strict]
 'GaussianLoops.FourGap.interaction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.FourGap.equal_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.FourGap.left_det' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -73,20 +105,90 @@ Checking FourGap.lean
 'GaussianLoops.FourGap.left_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.FourGap.entropy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.FourGap.unbounded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Counterexample.lean
-'HadamardExample.small_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HadamardExample.small_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HadamardExample.four_purities' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HadamardExample.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking ShiftCycle.lean
+
+[FourSiteHarmonic.strict]
+'SignedFiber.cross_leading_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.actual_cut_highest_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FourSiteInverseMinor.strict]
+'SignedFiber.actual_cross_inverse_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Links.strict]
+
+[LocalPos.strict]
+'GaussianLoops.eventually_posDef_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LoopSignal.strict]
+'GaussianLoops.Canonical.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.joint_walk_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Loops.strict]
+'GaussianLoops.hasSum_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Marginals.strict]
+'GaussianLoops.excess_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.interaction_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.singleton_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.observed_eq_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.observed_injective_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[MaxDefs.strict]
+
+[Rigidity.strict]
+'GaussianLoops.Canonical.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.distance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.local_determines_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.fidelity_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[RingEntropy.strict]
+'GaussianLoops.RingExample.ring_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Rotation.strict]
+'GaussianLoops.rotation_half_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.rotationMean_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.twist_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.rotationMean_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.rotation_sqrt_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ShiftCycle.strict]
 'GaussianLoops.shiftCycle_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.shiftCycle_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking CycleFactor.lean
-'GaussianLoops.cycle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.cycle_det_general' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.cycle_det_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.cycle_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.cycle_entropy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.cycle_log_det_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking RingEntropy.lean
-'GaussianLoops.RingExample.ring_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedAffineMetric.strict]
+'SignedFiber.log_sq_le_sym_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.affine_metric_squared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedAttainment.strict]
+'SignedFiber.positive_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedDistance.strict]
+'SignedFiber.actual_signed_distance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.actual_signed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.actual_signed_log_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedFiberSelection.strict]
+'SignedFiber.actual_fiber_has_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.edge_sign_unique_or_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedGauge.strict]
+'SignedFiber.four_cycle_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.cross_minor_sign_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.signed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedGaugeCount.strict]
+'SignedFiber.fixed_gauge_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.actual_four_cycle_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedRotation.strict]
+'SignedFiber.rotation_distinct_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.rotation_degenerate_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.reflected_unit_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.rotation_degenerate_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedStationary.strict]
+'SignedFiber.actual_signed_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFiber.actual_signed_chamber_unique_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Stationary.strict]
+'GaussianLoops.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]

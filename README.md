@@ -1,8 +1,8 @@
 # Recovering Gaussian entanglement from two-copy fluctuations
 
-Ali Reza Motavalli · Independent researcher · 22 December 2026 · Research preprint
+Ali Reza Motavalli · Independent researcher · 22 December 2026, revised 24 December 2026 · Unrefereed research preprint
 
-[Manuscript](two_copy.pdf) · [LaTeX](two_copy.tex) · [Lean sources](lean/) · [Compiler report](verification.txt) · [Kernel replay](kernel-replay.txt)
+[Manuscript](two_copy.pdf) · [LaTeX](two_copy.tex) + [signed extension](SignedExtension.tex) · [complete reproducibility ZIP](two_copy_complete.zip) · [Lean sources](lean/) · [Compiler report](verification.txt) · [Kernel replay](kernel-replay.txt)
 
 ## What is reconstructed?
 
@@ -12,7 +12,11 @@ For real pure Gaussian wavefunctions with positive definite precision K and nonp
 
 The promise on the input family matters. The four-site example attains opposite entropy bounds with the same C. Two eight-site states have the same spectra on every set of up to three sites, with four-site purities 36/49 and 3/4. The ring construction extends the obstruction to arbitrary even half-size. The full distribution of the counts retains the cut spectra even for signed real precisions.
 
-This is a standalone sequel to [Gaussian entanglement as a hypergraph cut](https://doi.org/10.5281/zenodo.25512415). The prior public version remains unchanged.
+### Revised signed-covariance results
+
+For every nonnegative interaction W, all normalized real signed precisions are characterized by unique variational sign branches, including zero-weight boundaries. The sharp dimension-free squared-fidelity and affine-invariant distance bounds apply on each branch. Exact local **Gaussian**-unitary equivalence reduces to vertex sign switches and normalized inversion on connected components; there are $2^{m-d}$ distinct classes on strictly positive data for d≥3, where m=d(d−1)/2. The full joint two-copy population law generically identifies the class for d≥4 (no exceptions on strictly positive four-site data), using at most 9m+81(m−d) classical Fourier values of the same measurement. Finite-shot recovery is guaranteed on separated compact strictly positive weight domains, not uniformly near exceptional or boundary data. These conclusions do not assert unrestricted local-unitary equivalence.
+
+This is a standalone sequel to [Gaussian entanglement as a hypergraph cut](https://github.com/alirezmota-zo/gaussian-renyi-cuts), and the signed-covariance theorem is distinct from single-copy photon-counting recovery. The preceding public manuscript remains available at [commit 12d06eb](https://github.com/alirezmota-zo/gaussian-two-copy/tree/12d06eb872762be021c0678d3fd0d8b57c0269af).
 
 ## Numerical reconstruction
 
@@ -21,9 +25,10 @@ Use Python 3 with NumPy installed. In the extracted folder run
 ```sh
 python3 -B reconstruct.py
 python3 -B checks.py
+python3 -B dense_four_mod3_benchmark.py
 ```
 
-The first script solves the four-edge example. The second uses a fixed seed. Its numerical report is [checks.txt](checks.txt). To work with repeated data in an array called `counts`, one independent trial per row and one labelled site per column, use
+The first script solves the four-edge example. The second uses a fixed seed. Its numerical report is [checks.txt](checks.txt). The third is a separate synthetic four-site modulo-three finite-shot benchmark with its own [log](dense_four_mod3_benchmark.log). To work with repeated data in an array called `counts`, one independent trial per row and one labelled site per column, use
 
 ```python
 from reconstruct import estimate_weights, recover, graph, residual, squared_modes
@@ -37,7 +42,7 @@ Use an odd number of equal groups for the median estimator. With exact input wei
 
 ## Reproduce the Lean check
 
-The 22 modules target Lean 4.34.1. Mathlib is pinned at `d13f23b723b8a846827a245b89c10fc7d3f11612`. With elan installed and access to the dependencies, start in the directory containing this file.
+The 33 modules target Lean 4.34.1. Mathlib is pinned at `d13f23b723b8a846827a245b89c10fc7d3f11612`. With elan installed and access to the dependencies, start in the directory containing this file.
 
 ```sh
 cd lean
@@ -62,6 +67,8 @@ The recorded build used the pinned Lean executable with prebuilt Mathlib and a f
 | [Counterexample](lean/Counterexample.lean) | All equalities of small mode multisets and both four-site purities in the eight-site example. |
 | [ShiftCycle](lean/ShiftCycle.lean), [CycleFactor](lean/CycleFactor.lean), [RingEntropy](lean/RingEntropy.lean) | Signed cyclic shift, positivity of the two ring states and their exact entropy difference on the first-site transversal for every even m ≥ 4. |
 
+The 11 additive modules verify the actual closed-branch attainment, existence/uniqueness including the boundary, signed-fibre compatibility, exact distance/fidelity identities, scalar affine metric bound, rotation and sign-gauge algebra, gauge cardinality, and the actual four-site highest coefficient, inverse cross minor and sign contrast. See [SignedStationary](lean/SignedStationary.lean), [SignedDistance](lean/SignedDistance.lean), [SignedGaugeCount](lean/SignedGaugeCount.lean) and the complete declaration map in Section 8. The fresh source closure used strict warnings-as-errors and native kernel replay for all 33 project modules. The eigenvalue-to-affine-metric link, implicit-function/exceptional-set arguments, complete Laurent expansion, Gaussian-unitary and finite-data assembly are written proofs, not end-to-end Lean.
+
 The matrix formalization starts with the stated one-copy second moments, real Gaussian overlap and normal-mode formulas. It does not derive the underlying quantum theory. The operator interpretation, Gaussian integration, probability interpretation of the marked series, optimality of the constant, separability example, reduction of arbitrary ring cuts by sign switches and statistical guarantee have paper proofs. Numerical checks are separate from formal proofs.
 
-The manuscript is unreviewed. The search for prior work cannot guarantee priority. OpenAI Codex assisted with research, proofs, verification, examples and drafting.
+The manuscript is an unrefereed preprint; the search for prior work does not establish historical priority. The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation, literature review and drafting; Google Gemini assisted with mathematical critique and refinement.

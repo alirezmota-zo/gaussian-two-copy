@@ -1,0 +1,8 @@
+W [0.12, 0.15, 0.18, 0.1, 0.14, 0.16] max residual 5.134781488891349e-14 min Phi 0.6219762158566966 min coefficient contrast 0.03718064046235389
+N 1000 correct 140 /160 solver_fail 0 mean_w_l2 0.06927871513799169 mean_normalized_infidelity 0.02399734774231669 correct_class_infidelity 0.0019114460511165062
+N 10000 correct 160 /160 solver_fail 0 mean_w_l2 0.0201918352103049 mean_normalized_infidelity 0.0001587671136378662 correct_class_infidelity 0.0001587671136378662
+N 100000 correct 160 /160 solver_fail 0 mean_w_l2 0.006335498147620228 mean_normalized_infidelity 1.6168387082019356e-05 correct_class_infidelity 1.6168387082019356e-05
+W [0.42, 0.35, 0.51, 0.3, 0.45, 0.38] max residual 3.941291737419306e-14 min Phi 0.3401353333856169 min coefficient contrast 0.3104673953112122
+N 1000 correct 154 /160 solver_fail 0 mean_w_l2 0.2596042258875729 mean_normalized_infidelity 0.02088384461653104 correct_class_infidelity 0.007653970109846686
+N 10000 correct 160 /160 solver_fail 0 mean_w_l2 0.08001844767786992 mean_normalized_infidelity 0.0007553975130142133 correct_class_infidelity 0.0007553975130142133
+N 100000 correct 160 /160 solver_fail 0 mean_w_l2 0.025281159991831215 mean_normalized_infidelity 7.228851300633406e-05 correct_class_infidelity 7.228851300633406e-05
