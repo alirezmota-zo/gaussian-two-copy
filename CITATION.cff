@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this preprint or its accompanying proofs, please cite the dated preprint and corresponding commit."
+version: "2026-12-26"
+message: "Cite the dated preprint revision of 26 December 2026 and its accompanying verification scope."
 title: "Recovering Gaussian entanglement from two-copy fluctuations"
 authors:
   - family-names: Motavalli
     given-names: Ali Reza
     orcid: "https://orcid.org/0009-0002-7640-125X"
-date-released: 2026-12-24
 repository-code: "https://github.com/alirezmota-zo/gaussian-two-copy"
 url: "https://github.com/alirezmota-zo/gaussian-two-copy"
 keywords:
@@ -23,3 +23,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-7640-125X"
   year: 2026
   url: "https://github.com/alirezmota-zo/gaussian-two-copy"
+  notes: "Unrefereed preprint, revised 26 December 2026. AI assistance disclosed in the manuscript."

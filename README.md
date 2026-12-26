@@ -1,6 +1,6 @@
 # Recovering Gaussian entanglement from two-copy fluctuations
 
-Ali Reza Motavalli · Independent researcher · 22 December 2026, revised 24 December 2026 · Unrefereed research preprint
+Ali Reza Motavalli · Independent researcher · 22 December 2026, revised 24 and 26 December 2026 · Unrefereed research preprint
 
 [Manuscript](two_copy.pdf) · [LaTeX](two_copy.tex) + [signed extension](SignedExtension.tex) · [complete reproducibility ZIP](two_copy_complete.zip) · [Lean sources](lean/) · [Compiler report](verification.txt) · [Kernel replay](kernel-replay.txt)
 
@@ -71,4 +71,14 @@ The 11 additive modules verify the actual closed-branch attainment, existence/un
 
 The matrix formalization starts with the stated one-copy second moments, real Gaussian overlap and normal-mode formulas. It does not derive the underlying quantum theory. The operator interpretation, Gaussian integration, probability interpretation of the marked series, optimality of the constant, separability example, reduction of arbitrary ring cuts by sign switches and statistical guarantee have paper proofs. Numerical checks are separate from formal proofs.
 
-The manuscript is an unrefereed preprint; the search for prior work does not establish historical priority. The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation, literature review and drafting; Google Gemini assisted with mathematical critique and refinement.
+The manuscript is an unrefereed preprint.
+
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation, literature review and drafting. In the original study, Google Gemini assisted with mathematical critique and refinement.
+
+## Revision of 26 December 2026
+
+The single-cut product is the complex-boson determinant of [Capizzi, Murciano and Calabrese, equations (3.11)–(3.13)](https://arxiv.org/pdf/2302.08209#page=12). The paper also gives the joint law and finite interpolation. The discussion of the inverse includes [Boix et al. on order three](https://doi.org/10.1016/j.laa.2024.04.028). The prescribed graph and unit-diagonal symmetric positive definite M-matrix preimage specify the scope here. The attractive inverse is shared with the [Rényi-cut study](https://github.com/alirezmota-zo/gaussian-renyi-cuts).
+
+The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.
