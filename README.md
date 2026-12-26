@@ -1,5 +1,7 @@
 # Recovering Gaussian entanglement from two-copy fluctuations
 
+**Lean supplement of 27 December 2026.** [Position integrals and charge measurements](formal/2026-12-27/README.md) gives the exact assumptions, conclusions and replay instructions. The manuscript and its archived proof files are unchanged.
+
 Ali Reza Motavalli · Independent researcher · 22 December 2026, revised 24 and 26 December 2026 · Unrefereed research preprint
 
 [Manuscript](two_copy.pdf) · [LaTeX](two_copy.tex) + [signed extension](SignedExtension.tex) · [complete reproducibility ZIP](two_copy_complete.zip) · [Lean sources](lean/) · [Compiler report](verification.txt) · [Kernel replay](kernel-replay.txt)
